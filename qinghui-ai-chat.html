@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>清晖健康 - AI对话</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.bootcdn.net/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+:root {
+    --primary-grad: linear-gradient(135deg, #667EEA 0%, #764BA2 100%);
+    --primary-solid: #6B5CE7;
+    --primary-start: #667EEA;
+    --primary-end: #764BA2;
+    --cyan: #00D9FF;
+    --purple: #A855F7;
+    --pink: #EC4899;
+    --bg-main: #F5F7FA;
+    --bg-card: #FFFFFF;
+    --glass-bg: rgba(255,255,255,0.65);
+    --text-primary: #1A1A2E;
+    --text-secondary: #6B7280;
+    --text-light: #6E7388;
+    --text-white: #FFFFFF;
+    --shadow-purple: rgba(147,112,219,0.3);
+    --shadow-blue: rgba(102,126,234,0.25);
+    --glass-blur: 20px;
+    --glass-border: 1px solid rgba(255,255,255,0.5);
+    --radius-sm: 8px;
+    --radius-md: 16px;
+    --radius-lg: 20px;
+    --radius-xl: 24px;
+    --radius-full: 9999px;
+    --space-xs: 4px;
+    --space-sm: 8px;
+    --space-md: 16px;
+    --space-lg: 24px;
+    --font-display: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'PingFang SC', 'Noto Sans SC', sans-serif;
+    --font-body: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'PingFang SC', 'Noto Sans SC', 'Helvetica Neue', sans-serif;
+    --text-xs: 12px;
+    --text-sm: 13px;
+    --text-base: 14px;
+    --text-subhead: 16px;
+    --text-heading: 18px;
+    --text-title: 24px;
+    --weight-regular: 400;
+    --weight-medium: 500;
+    --weight-bold: 600;
+    --safe-bottom: env(safe-area-inset-bottom, 0px);
+    --input-height: 56px;
+}
+* { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent }
+body {
+    font-family: var(--font-body);
+    background: var(--bg-main);
+    color: var(--text-primary);
+    line-height: 1.6;
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+}
+.bg-orb {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    z-index: -1;
+    overflow: hidden;
+    background: var(--bg-main);
+}
+.bg-orb::before {
+    content: '';
+    position: absolute;
+    top: -120px;
+    left: -80px;
+    width: 320px;
+    height: 320px;
+    background: radial-gradient(circle, rgba(102,126,234,0.25) 0%, transparent 70%);
+    border-radius: 50%;
+}
+.bg-orb::after {
+    content: '';
+    position: absolute;
+    bottom: -60px;
+    right: -40px;
+    width: 260px;
+    height: 260px;
+    background: radial-gradient(circle, rgba(168,85,247,0.2) 0%, transparent 70%);
+    border-radius: 50%;
+}
+.bg-orb-2 {
+    position: absolute;
+    top: 40%;
+    left: 60%;
+    width: 200px;
+    height: 200px;
+    background: radial-gradient(ellipse at center, rgba(0,217,255,0.12) 0%, transparent 50%);
+    border-radius: 50%;
+}
+.container {
+    max-width: 420px;
+    margin: 0 auto;
+    padding: 0 var(--space-md);
+    padding-bottom: calc(68px + var(--safe-bottom) + var(--input-height) + 24px);
+    min-height: 100vh;
+    position: relative;
+}
+.header {
+    padding: var(--space-md) 0 var(--space-sm);
+    position: sticky;
+    top: 0;
+    background: rgba(245,247,250,0.85);
+    backdrop-filter: blur(var(--glass-blur));
+    -webkit-backdrop-filter: blur(var(--glass-blur));
+    z-index: 100;
+}
+.header-inner { display: flex; align-items: center; justify-content: space-between }
+.header-left { display: flex; align-items: center; gap: 12px }
+.back-btn, .icon-btn {
+    width: 40px;
+    height: 40px;
+    border-radius: var(--radius-sm);
+    background: var(--bg-card);
+    border: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    color: var(--text-secondary);
+    box-shadow: 0 2px 10px rgba(102,126,234,0.08);
+}
+.back-btn { font-size: 18px }
+.icon-btn { font-size: 20px }
+.back-btn:hover, .icon-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px var(--shadow-blue);
+}
+.back-btn:active, .icon-btn:active { transform: scale(0.92) }
+.back-btn:focus-visible, .icon-btn:focus-visible {
+    outline: 2px solid var(--primary-solid);
+    outline-offset: 2px;
+}
+.header-right { display: flex; gap: 10px }
+
+/* Chat header */
+.chat-header-info { display: flex; align-items: center; gap: 10px }
+.chat-header-avatar {
+    width: 36px; height: 36px;
+    border-radius: var(--radius-sm);
+    background: var(--primary-grad);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px; color: var(--text-white);
+    box-shadow: 0 3px 10px var(--shadow-blue);
+    flex-shrink: 0;
+}
+.chat-header-text .name {
+    font-family: var(--font-display);
+    font-size: var(--text-heading);
+    font-weight: var(--weight-bold);
+    color: var(--text-primary);
+    letter-spacing: -0.02em;
+}
+.chat-header-text .status {
+    font-size: var(--text-xs);
+    color: var(--text-light);
+    margin-top: 1px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+.chat-header-text .status .dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: #34D399;
+    display: inline-block;
+    animation: pulse 2s infinite;
+}
+@keyframes pulse { 0%,100% { opacity:1 } 50% { opacity:0.4 } }
+
+/* Chat messages */
+.chat-messages { padding: var(--space-sm) 0 var(--space-md) }
+.msg-date-label {
+    text-align: center;
+    font-size: var(--text-xs);
+    color: var(--text-light);
+    padding: var(--space-md) 0;
+    opacity: 0.7;
+}
+.msg-row { display: flex; gap: 10px; margin-bottom: var(--space-md) }
+.msg-row.assistant { align-items: flex-start }
+.msg-row.user { justify-content: flex-end }
+.msg-avatar {
+    width: 36px; height: 36px;
+    border-radius: var(--radius-sm);
+    background: var(--primary-grad);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px; color: var(--text-white);
+    flex-shrink: 0;
+    box-shadow: 0 3px 10px var(--shadow-blue);
+}
+.msg-avatar.user-avatar {
+    background: var(--bg-card);
+    color: var(--text-secondary);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    border: 1px solid rgba(0,0,0,0.04);
+}
+.msg-bubble { max-width: 80% }
+.msg-bubble .text {
+    padding: 12px 16px;
+    font-size: var(--text-base);
+    line-height: 1.7;
+    color: var(--text-primary);
+}
+.msg-row.assistant .msg-bubble .text {
+    background: var(--bg-card);
+    border-radius: var(--radius-md) var(--radius-md) var(--radius-md) var(--radius-sm);
+    box-shadow: 0 2px 12px rgba(102,126,234,0.06);
+    border: 1px solid rgba(255,255,255,0.8);
+}
+.msg-row.user .msg-bubble .text {
+    background: var(--primary-grad);
+    border-radius: var(--radius-md) var(--radius-md) var(--radius-sm) var(--radius-md);
+    color: var(--text-white);
+    box-shadow: 0 3px 12px var(--shadow-blue);
+}
+.msg-row.user .msg-bubble .text p { color: rgba(255,255,255,0.9) }
+.msg-row.assistant .msg-bubble .text p { color: var(--text-secondary) }
+.msg-row.assistant .msg-bubble .text p:not(:last-child) { margin-bottom: 8px }
+.msg-row.assistant .msg-bubble .text strong { color: var(--primary-solid) }
+.msg-row.assistant .msg-bubble .text .highlight {
+    color: var(--primary-solid);
+    font-weight: var(--weight-bold);
+}
+.msg-time {
+    font-size: 11px;
+    color: var(--text-light);
+    margin-top: 4px;
+    opacity: 0.6;
+}
+.msg-row.assistant + .msg-time { padding-left: 46px }
+.msg-row.user + .msg-time { text-align: right }
+
+/* Typing indicator */
+.typing-indicator { display: flex; gap: 4px; padding: 14px 18px; align-items: center }
+.typing-indicator .dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: rgba(102,126,234,0.3);
+    animation: typingBounce 1.4s ease-in-out infinite;
+}
+.typing-indicator .dot:nth-child(2) { animation-delay: 0.2s }
+.typing-indicator .dot:nth-child(3) { animation-delay: 0.4s }
+@keyframes typingBounce { 0%,60%,100% { transform: translateY(0) } 30% { transform: translateY(-6px) } }
+
+/* Suggestions */
+.suggestion-section { margin-bottom: var(--space-md) }
+.suggestion-title {
+    font-size: var(--text-sm);
+    color: var(--text-secondary);
+    margin-bottom: var(--space-sm);
+    font-weight: var(--weight-medium);
+}
+.suggestion-chips {
+    display: flex;
+    gap: 10px;
+    overflow-x: auto;
+    padding-bottom: 4px;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+}
+.suggestion-chips::-webkit-scrollbar { display: none }
+.suggestion-chip {
+    white-space: nowrap;
+    padding: 10px 18px;
+    border-radius: var(--radius-full);
+    background: var(--bg-card);
+    border: 1px solid rgba(102,126,234,0.12);
+    font-size: var(--text-sm);
+    color: var(--text-secondary);
+    cursor: pointer;
+    transition: all 0.25s ease;
+    font-family: var(--font-body);
+    flex-shrink: 0;
+    box-shadow: 0 2px 8px rgba(102,126,234,0.04);
+}
+.suggestion-chip:hover {
+    transform: translateY(-2px);
+    border-color: var(--primary-solid);
+    color: var(--primary-solid);
+    box-shadow: 0 4px 16px rgba(102,126,234,0.12);
+}
+.suggestion-chip:active { transform: scale(0.95) }
+.suggestion-chip:focus-visible {
+    outline: 2px solid var(--primary-solid);
+    outline-offset: 2px;
+}
+
+/* Input bar */
+.input-bar {
+    position: fixed;
+    bottom: calc(68px + var(--safe-bottom));
+    left: 50%;
+    transform: translateX(-50%);
+    width: calc(100% - 32px);
+    max-width: 388px;
+    height: var(--input-height);
+    background: var(--glass-bg);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: var(--glass-border);
+    border-radius: var(--radius-md);
+    display: flex;
+    align-items: center;
+    padding: 0 4px 0 var(--space-md);
+    box-shadow: 0 -2px 16px rgba(102,126,234,0.06);
+    z-index: 999;
+    gap: 8px;
+}
+.input-bar .input-wrap { flex: 1; display: flex; align-items: center }
+.input-bar input {
+    flex: 1;
+    border: none;
+    background: transparent;
+    font-size: var(--text-base);
+    font-family: var(--font-body);
+    color: var(--text-primary);
+    outline: none;
+    padding: 12px 0;
+    line-height: 1.4;
+}
+.input-bar input::placeholder { color: var(--text-light); opacity: 0.6 }
+.input-bar .attach-btn {
+    width: 36px; height: 36px;
+    border-radius: var(--radius-sm);
+    border: none;
+    background: transparent;
+    color: var(--text-light);
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+    transition: all 0.2s;
+}
+.input-bar .attach-btn:hover { color: var(--primary-solid) }
+.input-bar .attach-btn:focus-visible {
+    outline: 2px solid var(--primary-solid);
+    outline-offset: 2px;
+}
+.send-btn {
+    width: 40px; height: 40px;
+    border-radius: var(--radius-sm);
+    background: var(--primary-grad);
+    border: none;
+    color: var(--text-white);
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer;
+    font-size: 18px;
+    transition: all 0.25s ease;
+    box-shadow: 0 3px 12px var(--shadow-blue);
+    flex-shrink: 0;
+}
+.send-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px var(--shadow-purple);
+}
+.send-btn:active { transform: scale(0.92) }
+.send-btn:focus-visible {
+    outline: 2px solid var(--primary-solid);
+    outline-offset: 2px;
+}
+
+/* Bottom nav */
+.bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: calc(100% - 32px);
+    max-width: 388px;
+    height: calc(68px + var(--safe-bottom));
+    background: var(--glass-bg);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border: 1px solid rgba(255,255,255,0.6);
+    border-bottom: none;
+    border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    padding-bottom: var(--safe-bottom);
+    z-index: 1000;
+    box-shadow: 0 -4px 24px rgba(102,126,234,0.08);
+}
+.nav-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    padding: 8px 18px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    position: relative;
+    user-select: none;
+}
+.nav-item i { font-size: 22px; color: var(--text-light); transition: all 0.2s }
+.nav-item span {
+    font-size: 11px;
+    color: var(--text-light);
+    font-weight: var(--weight-medium);
+    transition: all 0.2s;
+}
+.nav-item.active i, .nav-item.active span { color: var(--primary-solid) }
+.nav-item.active::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    width: 20px;
+    height: 3px;
+    background: var(--primary-grad);
+    border-radius: 3px 3px 0 0;
+}
+.nav-item:hover i { transform: translateY(-2px) }
+.nav-item:active { transform: scale(0.92) }
+.nav-item:focus-visible {
+    outline: 2px solid var(--primary-solid);
+    outline-offset: 2px;
+    border-radius: var(--radius-sm);
+}
+
+/* Animations */
+@keyframes fadeSlideUp {
+    from { opacity: 0; transform: translateY(18px) }
+    to { opacity: 1; transform: translateY(0) }
+}
+.msg-row {
+    animation: fadeSlideUp 0.35s ease forwards;
+}
+@media (prefers-reduced-motion: reduce) {
+    .msg-row, .typing-indicator .dot { animation: none; opacity: 1 !important }
+}
+</style>
+<script src="js/navigation.js"></script>
+</head>
+<body>
+
+<div class="bg-orb" aria-hidden="true"><div class="bg-orb-2"></div></div>
+
+<div class="container">
+    <header class="header" role="banner">
+        <div class="header-inner">
+            <div class="header-left">
+                <button type="button" class="back-btn" onclick="goBack()" aria-label="返回首页"><i class="fas fa-chevron-left"></i></button>
+                <div class="chat-header-info">
+                    <div class="chat-header-avatar"><i class="fas fa-robot" aria-hidden="true"></i></div>
+                    <div class="chat-header-text">
+                        <div class="name">健康小福</div>
+                        <div class="status"><span class="dot"></span> 在线</div>
+                    </div>
+                </div>
+            </div>
+            <div class="header-right">
+                <button type="button" class="icon-btn" aria-label="清空对话" onclick="clearChat()"><i class="fas fa-trash-can"></i></button>
+            </div>
+        </div>
+    </header>
+
+    <main class="chat-messages" id="chatMessages">
+        <div class="msg-date-label">4月25日 周六</div>
+
+        <div class="msg-row assistant" id="welcomeMsg">
+            <div class="msg-avatar" aria-hidden="true"><i class="fas fa-robot" style="font-size:18px"></i></div>
+            <div class="msg-bubble"><div class="text">
+                <p>你好！我是健康小福，你的专属 AI 健康顾问～</p>
+                <p>我已了解你的健康数据和今日记录，<span class="highlight">随时为你解答</span>饮食、运动、作息等方面的问题。</p>
+                <p>试试下面的快捷问题，或者直接问我任何健康相关的问题吧！</p>
+            </div></div>
+        </div>
+
+        <div class="suggestion-section">
+            <div class="suggestion-title">💡 快捷提问</div>
+            <div class="suggestion-chips" role="list" aria-label="快捷提问建议">
+                <button type="button" class="suggestion-chip" role="listitem" onclick="sendSuggestion('我的饮食达标吗？今天摄入超标了吗')">我的饮食达标吗</button>
+                <button type="button" class="suggestion-chip" role="listitem" onclick="sendSuggestion('推荐今日运动计划')">推荐今日运动</button>
+                <button type="button" class="suggestion-chip" role="listitem" onclick="sendSuggestion('我的饮水够吗？还需要喝多少')">饮水建议</button>
+                <button type="button" class="suggestion-chip" role="listitem" onclick="sendSuggestion('今晚应该几点睡比较好')">睡眠建议</button>
+                <button type="button" class="suggestion-chip" role="listitem" onclick="sendSuggestion('给我一份减脂午餐推荐')">减脂午餐</button>
+            </div>
+        </div>
+
+        <div class="msg-row user">
+            <div class="msg-avatar user-avatar" aria-hidden="true"><i class="fas fa-user" style="font-size:18px"></i></div>
+            <div class="msg-bubble"><div class="text"><p>我今天早上吃了面包和牛奶，午餐打算吃清蒸鱼加蔬菜沙拉，热量够吗？</p></div></div>
+        </div>
+        <div class="msg-time" style="text-align:right;padding-right:4px">11:28</div>
+
+        <div class="msg-row assistant">
+            <div class="msg-avatar" aria-hidden="true"><i class="fas fa-robot" style="font-size:18px"></i></div>
+            <div class="msg-bubble"><div class="text">
+                <p>我来帮你算算 👇</p>
+                <p>• <strong>早餐</strong>：全麦面包 2 片（约 180 千卡）+ 牛奶 250ml（约 120 千卡）= <span class="highlight">~300 千卡</span> ✅ 合理</p>
+                <p>• <strong>午餐</strong>：清蒸鱼（约 150 千卡）+ 蔬菜沙拉（约 80 千卡）= <span class="highlight">~230 千卡</span> ✅ 低脂高蛋白</p>
+                <p>今日已摄入约 750 千卡，距目标 1,800 千卡还有约 <span class="highlight">1,050 千卡</span>。</p>
+                <p>整体来看，你的饮食结构很健康，继续保持！</p>
+            </div></div>
+        </div>
+        <div class="msg-time" style="padding-left:46px">11:29</div>
+
+        <div class="msg-row user">
+            <div class="msg-avatar user-avatar" aria-hidden="true"><i class="fas fa-user" style="font-size:18px"></i></div>
+            <div class="msg-bubble"><div class="text"><p>那运动方面有什么推荐吗？</p></div></div>
+        </div>
+        <div class="msg-time" style="text-align:right;padding-right:4px">11:31</div>
+
+        <div id="dynamicMessages"></div>
+
+        <div class="msg-row assistant" id="typingIndicator" style="display:none">
+            <div class="msg-avatar" aria-hidden="true"><i class="fas fa-robot" style="font-size:18px"></i></div>
+            <div class="msg-bubble"><div class="text">
+                <div class="typing-indicator">
+                    <div class="dot"></div>
+                    <div class="dot"></div>
+                    <div class="dot"></div>
+                </div>
+            </div></div>
+        </div>
+    </main>
+</div>
+
+<div class="input-bar" role="form" aria-label="消息输入">
+    <div class="input-wrap">
+        <input type="text" id="chatInput" placeholder="输入你的健康问题…" aria-label="输入消息" onkeydown="if(event.key==='Enter')sendMessage()" autocomplete="off">
+    </div>
+    <button type="button" class="attach-btn" aria-label="上传图片"><i class="fas fa-image"></i></button>
+    <button type="button" class="send-btn" onclick="sendMessage()" aria-label="发送消息"><i class="fas fa-paper-plane" aria-hidden="true"></i></button>
+</div>
+
+<nav class="bottom-nav" aria-label="底部导航">
+    <div class="nav-item active" role="button" tabindex="0" aria-label="首页" onclick="navigateTo('home')" onkeydown="handleNavKey(event,this)">
+        <i class="fas fa-house"></i><span>首页</span>
+    </div>
+    <div class="nav-item" role="button" tabindex="0" aria-label="饮食" onclick="navigateTo('diet')" onkeydown="handleNavKey(event,this)">
+        <i class="fas fa-utensils"></i><span>饮食</span>
+    </div>
+    <div class="nav-item" role="button" tabindex="0" aria-label="数据" onclick="navigateTo('data')" onkeydown="handleNavKey(event,this)">
+        <i class="fas fa-chart-simple"></i><span>数据</span>
+    </div>
+    <div class="nav-item" role="button" tabindex="0" aria-label="我的" onclick="navigateTo('profile')" onkeydown="handleNavKey(event,this)">
+        <i class="fas fa-user-circle"></i><span>我的</span>
+    </div>
+</nav>
+
+<script>
+function getTimeStr() {
+    var d = new Date();
+    return String(d.getHours()).padStart(2,'0') + ':' + String(d.getMinutes()).padStart(2,'0');
+}
+function scrollToBottom() {
+    window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+}
+function showTyping(cb) {
+    var ind = document.getElementById('typingIndicator');
+    ind.style.display = 'flex';
+    scrollToBottom();
+    setTimeout(function() {
+        ind.style.display = 'none';
+        if (cb) cb();
+    }, 1200 + Math.random() * 800);
+}
+function addAssistantMessage(html) {
+    var container = document.getElementById('chatMessages');
+    var w = document.createElement('div');
+    w.className = 'msg-row assistant';
+    w.innerHTML = '<div class="msg-avatar" aria-hidden="true"><i class="fas fa-robot" style="font-size:18px"></i></div><div class="msg-bubble"><div class="text">' + html + '</div></div>';
+    var t = document.createElement('div');
+    t.className = 'msg-time';
+    t.style.paddingLeft = '46px';
+    t.textContent = getTimeStr();
+    container.appendChild(w);
+    container.appendChild(t);
+    requestAnimationFrame(function() { w.style.opacity = '1'; w.style.transition = 'opacity .3s ease' });
+    scrollToBottom();
+}
+function addUserMessage(text) {
+    var container = document.getElementById('chatMessages');
+    var sugg = container.querySelector('.suggestion-section');
+    if (sugg) sugg.style.display = 'none';
+    var w = document.createElement('div');
+    w.className = 'msg-row user';
+    w.innerHTML = '<div class="msg-avatar user-avatar" aria-hidden="true"><i class="fas fa-user" style="font-size:18px"></i></div><div class="msg-bubble"><div class="text"><p>' + escapeHtml(text) + '</p></div></div>';
+    var t = document.createElement('div');
+    t.className = 'msg-time';
+    t.style.textAlign = 'right';
+    t.style.paddingRight = '4px';
+    t.textContent = getTimeStr();
+    container.appendChild(w);
+    container.appendChild(t);
+    scrollToBottom();
+}
+function escapeHtml(str) { var d = document.createElement('div'); d.textContent = str; return d.innerHTML }
+
+var responses = {
+    '饮食': '根据你今天的饮食记录，目前摄入约 <strong>750 千卡</strong>，整体结构不错。<br><br>建议晚餐：<br>• 杂粮饭 1 小碗（约 200 千卡）<br>• 清炒时蔬 1 份（约 60 千卡）<br>• 豆腐汤 1 碗（约 80 千卡）<br><br>全天总热量约 <span class="highlight">1,090 千卡</span>，配合运动效果更好 💪',
+    '运动': '推荐今日运动方案 🏃<br><br>• <strong>有氧</strong>：快走 30 分钟（约消耗 150 千卡）<br>• <strong>力量</strong>：居家徒手训练 15 分钟（深蹲+俯卧撑+平板支撑）<br>• <strong>拉伸</strong>：全身拉伸 5 分钟<br><br>今日已走 5,575 步，再增加 20 分钟快走就能达标 8,000 步！',
+    '饮水': '关于饮水 💧<br><br>今日已喝 <strong>800ml</strong>，距离目标 2,000ml 还有 <span class="highlight">1,200ml</span>。<br><br>建议剩余饮水计划：<br>• 下午 14:00-17:00 → 喝 600ml<br>• 晚餐前后 18:00-20:00 → 喝 400ml<br>• 睡前 1 小时 → 喝 200ml',
+    '睡眠': '关于睡眠建议 🌙<br><br>你的静息心率 <strong>72 bpm</strong> 处于正常范围。<br><br>• 建议今晚 <span class="highlight">23:00 前</span> 入睡<br>• 保证 <strong>7-8 小时</strong> 睡眠<br>• 睡前 1 小时避免使用手机<br><br>你昨晩睡了 7.5 小时，质量不错！',
+    '减脂': '减脂午餐推荐 🥗<br><br>一份 <strong>450 千卡</strong> 的减脂午餐：<br><br>1. <strong>主食</strong>：紫薯 1 小个（约 100 千卡）<br>2. <strong>蛋白质</strong>：香煎鸡胸肉 150g（约 180 千卡）<br>3. <strong>蔬菜</strong>：混合蔬菜沙拉（约 70 千卡）<br>4. <strong>调味</strong>：油醋汁少许（约 50 千卡）<br><br>均衡营养，饱腹感强～',
+    'default': '感谢你的提问！🤔<br><br>根据你的健康数据，建议你关注以下方面：<br><br>• <strong>饮食均衡</strong>：三餐定时，每餐包含蛋白质+蔬菜+优质碳水<br>• <strong>适量运动</strong>：每日保持 30 分钟以上活动<br>• <strong>充足饮水</strong>：目标 2,000ml，小口多次饮用<br><br>有什么具体问题随时问我！'
+};
+function getAIResponse(text) {
+    for (var k in responses) { if (text.indexOf(k) !== -1 || text.includes(k)) { return responses[k] } }
+    return responses['default'];
+}
+function sendMessage() {
+    var inp = document.getElementById('chatInput');
+    var t = inp.value.trim();
+    if (!t) return;
+    inp.value = '';
+    addUserMessage(t);
+    showTyping(function() { addAssistantMessage(getAIResponse(t)) });
+}
+function sendSuggestion(text) {
+    addUserMessage(text);
+    var sugg = document.querySelector('.suggestion-section');
+    if (sugg) sugg.style.display = 'none';
+    showTyping(function() { addAssistantMessage(getAIResponse(text)) });
+}
+function clearChat() {
+    if (!confirm('确定清空对话记录？')) return;
+    var c = document.getElementById('chatMessages');
+    var dyn = document.getElementById('dynamicMessages');
+    dyn.innerHTML = '';
+    var toRemove = [];
+    for (var i = 0; i < c.children.length; i++) {
+        var n = c.children[i];
+        if (n.id === 'welcomeMsg' || n.id === 'typingIndicator' || n.id === 'dynamicMessages') continue;
+        if (n.classList.contains('msg-date-label')) continue;
+        if (n.classList.contains('suggestion-section')) continue;
+        if (i > 3) toRemove.push(n);
+    }
+    for (var j = toRemove.length - 1; j >= 0; j--) { toRemove[j].remove() }
+    var sugg = c.querySelector('.suggestion-section');
+    if (sugg) sugg.style.display = 'block';
+    scrollToBottom();
+}
+// 导航功能由 js/navigation.js 统一管理
+function handleNavKey(e, el) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); el.click() } }
+document.querySelectorAll('.nav-item').forEach(function(el) {
+    el.addEventListener('keydown', function(e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); el.click() } });
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>清晖健康助手 - 饮食记录</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.bootcdn.net/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script src="js/navigation.js"></script>
+    <style>
+        :root {
+            --primary-grad: linear-gradient(135deg, #667EEA 0%, #764BA2 100%);
+            --primary-solid: #6B5CE7;
+            --primary-start: #667EEA;
+            --primary-end: #764BA2;
+            --cyan: #00D9FF;
+            --purple: #A855F7;
+            --pink: #EC4899;
+            --bg-main: #F5F7FA;
+            --bg-card: #FFFFFF;
+            --glass-bg: rgba(255,255,255,0.65);
+            --text-primary: #1A1A2E;
+            --text-secondary: #6B7280;
+            --text-light: #6E7388;
+            --text-white: #FFFFFF;
+            --shadow-purple: rgba(147,112,219,0.3);
+            --shadow-blue: rgba(102,126,234,0.25);
+            --glass-blur: 20px;
+            --glass-border: 1px solid rgba(255,255,255,0.5);
+            --radius-sm: 8px;
+            --radius-md: 16px;
+            --radius-lg: 20px;
+            --radius-xl: 24px;
+            --radius-full: 9999px;
+            --space-xs: 4px;
+            --space-sm: 8px;
+            --space-md: 16px;
+            --space-lg: 24px;
+            --font-display: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'PingFang SC', 'Noto Sans SC', sans-serif;
+            --font-body: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'PingFang SC', 'Noto Sans SC', 'Helvetica Neue', sans-serif;
+            --text-xs: 12px;
+            --text-sm: 13px;
+            --text-base: 14px;
+            --text-subhead: 16px;
+            --text-heading: 18px;
+            --text-title: 24px;
+            --weight-regular: 400;
+            --weight-medium: 500;
+            --weight-bold: 600;
+            --safe-bottom: env(safe-area-inset-bottom, 0px);
+        }
+        *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+        body{font-family:var(--font-body);background:var(--bg-main);color:var(--text-primary);line-height:1.6;min-height:100vh;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+
+        .bg-orb{position:fixed;top:0;left:0;right:0;bottom:0;z-index:-1;overflow:hidden;background:var(--bg-main)}
+        .bg-orb::before{content:'';position:absolute;top:-120px;left:-80px;width:320px;height:320px;background:radial-gradient(circle,rgba(102,126,234,0.25) 0%,transparent 70%);border-radius:50%}
+        .bg-orb::after{content:'';position:absolute;bottom:-60px;right:-40px;width:260px;height:260px;background:radial-gradient(circle,rgba(168,85,247,0.2) 0%,transparent 70%);border-radius:50%}
+        .bg-orb-2{position:absolute;top:40%;left:60%;width:200px;height:200px;background:radial-gradient(ellipse at center,rgba(0,217,255,0.12) 0%,transparent 50%);border-radius:50%}
+
+        .container{max-width:420px;margin:0 auto;padding:0 var(--space-md);padding-bottom:100px;min-height:100vh;position:relative}
+
+        .header{padding:var(--space-lg) 0 var(--space-md);position:sticky;top:0;background:rgba(245,247,250,0.85);backdrop-filter:blur(var(--glass-blur));-webkit-backdrop-filter:blur(var(--glass-blur));z-index:100}
+        .header-inner{display:flex;align-items:center;justify-content:space-between}
+        .header-left{display:flex;align-items:center;gap:12px}
+        .back-btn{width:40px;height:40px;border-radius:var(--radius-sm);background:var(--bg-card);border:none;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all 0.25s ease;color:var(--text-secondary);font-size:18px;box-shadow:0 2px 10px rgba(102,126,234,0.08)}
+        .back-btn:hover{transform:translateY(-2px);box-shadow:0 6px 20px var(--shadow-blue)}
+        .back-btn:active{transform:scale(0.92)}
+        .back-btn:focus-visible{outline:2px solid var(--primary-solid);outline-offset:2px}
+        .page-title{font-family:var(--font-display);font-size:var(--text-heading);font-weight:var(--weight-bold);letter-spacing:-0.02em}
+        .header-actions{display:flex;gap:10px}
+        .icon-btn{width:40px;height:40px;border-radius:var(--radius-sm);background:var(--bg-card);border:none;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all 0.25s ease;color:var(--text-secondary);font-size:20px;box-shadow:0 2px 10px rgba(102,126,234,0.08)}
+        .icon-btn:hover{transform:translateY(-2px);box-shadow:0 6px 20px var(--shadow-blue)}
+        .icon-btn:active{transform:scale(0.92)}
+        .icon-btn:focus-visible{outline:2px solid var(--primary-solid);outline-offset:2px}
+
+        .section-label{display:flex;align-items:center;gap:10px;font-family:var(--font-display);font-size:var(--text-heading);font-weight:var(--weight-bold);color:var(--text-primary);margin-bottom:var(--space-md);letter-spacing:-0.01em}
+        .section-label i{font-size:20px;color:var(--primary-solid)}
+
+        /* Diet Hero */
+        .diet-hero{background:var(--primary-grad);border-radius:var(--radius-xl);padding:var(--space-lg);margin-bottom:var(--space-lg);position:relative;overflow:hidden;box-shadow:0 12px 40px var(--shadow-purple)}
+        .diet-hero::before{content:'';position:absolute;top:-60%;right:-20%;width:220px;height:220px;background:radial-gradient(circle,rgba(255,255,255,0.12) 0%,transparent 70%);border-radius:50%}
+        .diet-hero::after{content:'';position:absolute;bottom:-40%;left:-10%;width:180px;height:180px;background:radial-gradient(circle,rgba(0,217,255,0.15) 0%,transparent 70%);border-radius:50%}
+        .diet-hero-content{position:relative;z-index:1}
+        .diet-hero-title{font-family:var(--font-display);font-size:20px;font-weight:var(--weight-bold);color:var(--text-white);margin-bottom:var(--space-md);letter-spacing:-0.01em}
+        .diet-hero-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+        .diet-hero-stat{text-align:center;background:rgba(255,255,255,0.18);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-radius:var(--radius-md);padding:12px 8px;border:1px solid rgba(255,255,255,0.2)}
+        .diet-hero-stat .value{font-family:var(--font-display);font-size:24px;font-weight:var(--weight-bold);color:var(--text-white);line-height:1.1;display:block}
+        .diet-hero-stat .label{font-size:var(--text-xs);color:rgba(255,255,255,0.8);margin-top:6px;display:block}
+        .diet-hero-stat .sublabel{font-size:10px;color:rgba(255,255,255,0.6);margin-top:2px;display:block}
+
+        /* Meal Card */
+        .meal-card{background:var(--bg-card);border-radius:var(--radius-lg);padding:var(--space-md);border:1px solid rgba(255,255,255,0.8);box-shadow:0 4px 20px rgba(102,126,234,0.10),0 2px 8px rgba(0,0,0,0.03);margin-bottom:var(--space-md);transition:all 0.25s ease}
+        .meal-card:hover{transform:translateY(-2px);box-shadow:0 8px 30px var(--shadow-blue),0 4px 12px rgba(0,0,0,0.04)}
+        .meal-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:var(--space-md)}
+        .meal-header-left{display:flex;align-items:center;gap:10px}
+        .meal-icon{width:40px;height:40px;border-radius:var(--radius-sm);display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+        .meal-icon.sun{background:linear-gradient(135deg,rgba(255,159,67,0.15) 0%,rgba(255,69,0,0.08) 100%);color:#FF7F3F}
+        .meal-icon.moon{background:linear-gradient(135deg,rgba(102,126,234,0.12) 0%,rgba(168,85,247,0.08) 100%);color:var(--primary-solid)}
+        .meal-icon.snack{background:linear-gradient(135deg,rgba(0,217,255,0.10) 0%,rgba(168,85,247,0.06) 100%);color:#5B8DEF}
+        .meal-name{font-family:var(--font-display);font-size:var(--text-subhead);font-weight:var(--weight-bold)}
+        .meal-time{font-size:var(--text-xs);color:var(--text-light);margin-top:1px}
+        .meal-cal{font-size:var(--text-sm);color:var(--text-secondary);font-weight:var(--weight-medium);text-align:right}
+        .meal-cal strong{font-family:var(--font-display);font-size:18px;font-weight:var(--weight-bold);color:var(--text-primary)}
+
+        /* Food Item */
+        .food-item{display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid rgba(107,114,128,0.06)}
+        .food-item:last-child{border-bottom:none;padding-bottom:0}
+        .food-item:first-of-type{padding-top:0}
+        .food-info{display:flex;align-items:center;gap:10px}
+        .food-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+        .food-dot.orange{background:#FF7F3F}
+        .food-dot.blue{background:var(--primary-start)}
+        .food-dot.green{background:#5B8DEF}
+        .food-dot.pink{background:var(--pink)}
+        .food-name{font-size:var(--text-base);color:var(--text-primary)}
+        .food-amount{font-size:var(--text-xs);color:var(--text-light)}
+        .food-cal{font-size:var(--text-sm);color:var(--text-secondary);font-weight:var(--weight-medium)}
+
+        /* Add Button */
+        .add-btn-wrap{text-align:center;margin:var(--space-lg) 0 var(--space-md)}
+        .add-btn{display:inline-flex;align-items:center;gap:8px;background:var(--primary-grad);color:var(--text-white);padding:14px 28px;border-radius:var(--radius-md);font-size:var(--text-base);font-weight:var(--weight-bold);cursor:pointer;transition:all 0.25s ease;border:none;font-family:var(--font-body);box-shadow:0 4px 16px var(--shadow-blue)}
+        .add-btn:hover{transform:translateY(-2px);box-shadow:0 8px 24px var(--shadow-purple)}
+        .add-btn:active{transform:scale(0.97)}
+        .add-btn:focus-visible{outline:2px solid var(--primary-solid);outline-offset:2px}
+        .add-btn i{font-size:16px}
+
+        /* Nutrition Summary */
+        .nutri-summary{display:flex;gap:8px;margin-top:var(--space-md)}
+        .nutri-item{flex:1;text-align:center;background:linear-gradient(135deg,rgba(102,126,234,0.04) 0%,rgba(168,85,247,0.03) 100%);border-radius:var(--radius-sm);padding:10px 4px}
+        .nutri-item .value{font-family:var(--font-display);font-size:var(--text-base);font-weight:var(--weight-bold);color:var(--text-primary);display:block}
+        .nutri-item .label{font-size:10px;color:var(--text-light);margin-top:2px;display:block}
+
+        /* Bottom Nav */
+        .bottom-nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:calc(100% - 32px);max-width:388px;height:calc(68px + var(--safe-bottom));background:var(--glass-bg);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);border:1px solid rgba(255,255,255,0.6);border-bottom:none;border-radius:var(--radius-lg) var(--radius-lg) 0 0;display:flex;align-items:center;justify-content:space-around;padding-bottom:var(--safe-bottom);z-index:1000;box-shadow:0 -4px 24px rgba(102,126,234,0.08)}
+        .nav-item{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 18px;cursor:pointer;transition:all 0.2s ease;position:relative;user-select:none}
+        .nav-item i{font-size:22px;color:var(--text-light);transition:all 0.2s}
+        .nav-item span{font-size:11px;color:var(--text-light);font-weight:var(--weight-medium);transition:all 0.2s}
+        .nav-item.active i,.nav-item.active span{color:var(--primary-solid)}
+        .nav-item.active::after{content:'';position:absolute;bottom:-2px;width:20px;height:3px;background:var(--primary-grad);border-radius:3px 3px 0 0}
+        .nav-item:hover i{transform:translateY(-2px)}
+        .nav-item:active{transform:scale(0.92)}
+        .nav-item:focus-visible{outline:2px solid var(--primary-solid);outline-offset:2px;border-radius:var(--radius-sm)}
+
+        /* Animations */
+        @keyframes fadeSlideUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+        .diet-hero{animation:fadeSlideUp 0.4s ease forwards}
+        .meal-card:nth-child(1){animation:fadeSlideUp 0.4s ease 0.08s forwards;opacity:0}
+        .meal-card:nth-child(2){animation:fadeSlideUp 0.4s ease 0.14s forwards;opacity:0}
+        .meal-card:nth-child(3){animation:fadeSlideUp 0.4s ease 0.20s forwards;opacity:0}
+        .meal-card:nth-child(4){animation:fadeSlideUp 0.4s ease 0.26s forwards;opacity:0}
+        .meal-card:nth-child(5){animation:fadeSlideUp 0.4s ease 0.32s forwards;opacity:0}
+        .add-btn{animation:fadeSlideUp 0.4s ease 0.30s forwards;opacity:0}
+
+        @media (prefers-reduced-motion:reduce){
+            .diet-hero,.meal-card,.add-btn{animation:none;opacity:1!important}
+        }
+    </style>
+</head>
+<body>
+
+<div class="bg-orb" aria-hidden="true"><div class="bg-orb-2"></div></div>
+
+<div class="container">
+    <!-- Header -->
+    <header class="header" role="banner">
+        <div class="header-inner">
+            <div class="header-left">
+                <button type="button" class="back-btn" aria-label="返回首页"><i class="fas fa-chevron-left"></i></button>
+                <span class="page-title">饮食记录</span>
+            </div>
+            <div class="header-actions">
+                <button type="button" class="icon-btn" aria-label="搜索食物"><i class="fas fa-magnifying-glass"></i></button>
+                <button type="button" class="icon-btn" aria-label="通知"><i class="fas fa-bell"></i></button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Diet Hero -->
+        <section aria-label="今日饮食概览">
+            <div class="diet-hero">
+                <div class="diet-hero-content">
+                    <h2 class="diet-hero-title"><i class="fas fa-utensils" style="margin-right:8px"></i>今日饮食概览</h2>
+                    <div class="diet-hero-grid">
+                        <div class="diet-hero-stat">
+                            <span class="value" aria-label="1250千卡">1,250</span>
+                            <span class="label">摄入</span>
+                            <span class="sublabel">千卡</span>
+                        </div>
+                        <div class="diet-hero-stat">
+                            <span class="value" aria-label="1800千卡">1,800</span>
+                            <span class="label">目标</span>
+                            <span class="sublabel">千卡</span>
+                        </div>
+                        <div class="diet-hero-stat">
+                            <span class="value" aria-label="550千卡">550</span>
+                            <span class="label">剩余</span>
+                            <span class="sublabel">千卡</span>
+                        </div>
+                    </div>
+                    <!-- Progress Bar -->
+                    <div style="margin-top:14px;height:6px;background:rgba(255,255,255,0.2);border-radius:3px;position:relative;overflow:hidden">
+                        <div style="width:69%;height:100%;background:rgba(255,255,255,0.7);border-radius:3px;transition:width 0.6s ease"></div>
+                    </div>
+                    <div style="display:flex;justify-content:space-between;margin-top:6px;font-size:10px;color:rgba(255,255,255,0.7)">
+                        <span>已摄入 69%</span>
+                        <span>目标 1,800 千卡</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Meals -->
+        <section aria-label="三餐记录">
+            <!-- Breakfast -->
+            <div class="meal-card">
+                <div class="meal-header">
+                    <div class="meal-header-left">
+                        <div class="meal-icon sun"><i class="fas fa-sun"></i></div>
+                        <div>
+                            <div class="meal-name">早餐</div>
+                            <div class="meal-time">08:15 · 已记录</div>
+                        </div>
+                    </div>
+                    <div class="meal-cal"><strong>450</strong> 千卡</div>
+                </div>
+                <div class="food-item">
+                    <div class="food-info">
+                        <span class="food-dot orange"></span>
+                        <div>
+                            <div class="food-name">全麦吐司</div>
+                            <div class="food-amount">2 片</div>
+                        </div>
+                    </div>
+                    <span class="food-cal">180 千卡</span>
+                </div>
+                <div class="food-item">
+                    <div class="food-info">
+                        <span class="food-dot orange"></span>
+                        <div>
+                            <div class="food-name">煎鸡蛋</div>
+                            <div class="food-amount">1 个</div>
+                        </div>
+                    </div>
+                    <span class="food-cal">90 千卡</span>
+                </div>
+                <div class="food-item">
+                    <div class="food-info">
+                        <span class="food-dot orange"></span>
+                        <div>
+                            <div class="food-name">纯牛奶</div>
+                            <div class="food-amount">250ml</div>
+                        </div>
+                    </div>
+                    <span class="food-cal">160 千卡</span>
+                </div>
+                <div class="food-item">
+                    <div class="food-info">
+                        <span class="food-dot orange"></span>
+                        <div>
+                            <div class="food-name">混合坚果</div>
+                            <div class="food-amount">20g</div>
+                        </div>
+                    </div>
+                    <span class="food-cal">120 千卡</span>
+                </div>
+            </div>
+
+            <!-- Lunch -->
+            <div class="meal-card">
+                <div class="meal-header">
+                    <div class="meal-header-left">
+                        <div class="meal-icon sun"><i class="fas fa-cloud-sun"></i></div>
+                        <div>
+                            <div class="meal-name">午餐</div>
+                            <div class="meal-time">12:30 · 未记录</div>
+                        </div>
+                    </div>
+                    <div class="meal-cal" style="color:var(--text-light)">待记录</div>
+                </div>
+                <div class="food-item" style="justify-content:center;padding:16px 0">
+                    <span style="font-size:var(--text-sm);color:var(--text-light)"><i class="fas fa-plus" style="margin-right:6px;font-size:12px"></i>点击添加午餐食物</span>
+                </div>
+            </div>
+
+            <!-- Dinner -->
+            <div class="meal-card">
+                <div class="meal-header">
+                    <div class="meal-header-left">
+                        <div class="meal-icon moon"><i class="fas fa-moon"></i></div>
+                        <div>
+                            <div class="meal-name">晚餐</div>
+                            <div class="meal-time">计划 18:30 · 未记录</div>
+                        </div>
+                    </div>
+                    <div class="meal-cal" style="color:var(--text-light)">待记录</div>
+                </div>
+                <div class="food-item" style="justify-content:center;padding:16px 0">
+                    <span style="font-size:var(--text-sm);color:var(--text-light)"><i class="fas fa-plus" style="margin-right:6px;font-size:12px"></i>点击添加晚餐食物</span>
+                </div>
+            </div>
+
+            <!-- Snack -->
+            <div class="meal-card">
+                <div class="meal-header">
+                    <div class="meal-header-left">
+                        <div class="meal-icon snack"><i class="fas fa-cookie"></i></div>
+                        <div>
+                            <div class="meal-name">加餐</div>
+                            <div class="meal-time">15:00 · 已记录</div>
+                        </div>
+                    </div>
+                    <div class="meal-cal"><strong>120</strong> 千卡</div>
+                </div>
+                <div class="food-item">
+                    <div class="food-info">
+                        <span class="food-dot green"></span>
+                        <div>
+                            <div class="food-name">希腊酸奶</div>
+                            <div class="food-amount">200g</div>
+                        </div>
+                    </div>
+                    <span class="food-cal">80 千卡</span>
+                </div>
+                <div class="food-item">
+                    <div class="food-info">
+                        <span class="food-dot green"></span>
+                        <div>
+                            <div class="food-name">蓝莓</div>
+                            <div class="food-amount">50g</div>
+                        </div>
+                    </div>
+                    <span class="food-cal">40 千卡</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Nutrition Summary -->
+        <section aria-label="营养概览">
+            <h3 class="section-label"><i class="fas fa-chart-pie" aria-hidden="true"></i> 营养概览</h3>
+            <div class="meal-card">
+                <div class="nutri-summary">
+                    <div class="nutri-item">
+                        <span class="value">65g</span>
+                        <span class="label">蛋白质</span>
+                    </div>
+                    <div class="nutri-item">
+                        <span class="value">145g</span>
+                        <span class="label">碳水</span>
+                    </div>
+                    <div class="nutri-item">
+                        <span class="value">42g</span>
+                        <span class="label">脂肪</span>
+                    </div>
+                    <div class="nutri-item">
+                        <span class="value">18g</span>
+                        <span class="label">膳食纤维</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Add Button -->
+        <div class="add-btn-wrap">
+            <button type="button" class="add-btn"><i class="fas fa-plus" aria-hidden="true"></i> 添加饮食记录</button>
+        </div>
+    </main>
+</div>
+
+<!-- Bottom Nav -->
+<nav class="bottom-nav" aria-label="底部导航">
+    <div class="nav-item" role="button" tabindex="0" aria-label="首页" onclick="navigateTo('home')" onkeydown="handleEnter(event)"><i class="fas fa-house"></i><span>首页</span></div>
+    <div class="nav-item active" role="button" tabindex="0" aria-label="饮食"><i class="fas fa-utensils"></i><span>饮食</span></div>
+    <div class="nav-item" role="button" tabindex="0" aria-label="数据" onclick="navigateTo('data')" onkeydown="handleEnter(event)"><i class="fas fa-chart-simple"></i><span>数据</span></div>
+    <div class="nav-item" role="button" tabindex="0" aria-label="我的" onclick="navigateTo('profile')" onkeydown="handleEnter(event)"><i class="fas fa-user-circle"></i><span>我的</span></div>
+</nav>
+
+<script>
+    // 导航功能由 js/navigation.js 统一管理
+</script>
+
+</body>
+</html>

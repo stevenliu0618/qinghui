@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>清晖健康助手 - 数据</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.bootcdn.net/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script src="js/navigation.js"></script>
+    <style>
+        :root {
+            --primary-grad: linear-gradient(135deg, #667EEA 0%, #764BA2 100%);
+            --primary-solid: #6B5CE7;
+            --primary-start: #667EEA;
+            --primary-end: #764BA2;
+            --cyan: #00D9FF;
+            --purple: #A855F7;
+            --pink: #EC4899;
+            --bg-main: #F5F7FA;
+            --bg-card: #FFFFFF;
+            --glass-bg: rgba(255,255,255,0.65);
+            --text-primary: #1A1A2E;
+            --text-secondary: #6B7280;
+            --text-light: #6E7388;
+            --text-white: #FFFFFF;
+            --shadow-purple: rgba(147,112,219,0.3);
+            --shadow-blue: rgba(102,126,234,0.25);
+            --glass-blur: 20px;
+            --glass-border: 1px solid rgba(255,255,255,0.5);
+            --radius-sm: 8px;
+            --radius-md: 16px;
+            --radius-lg: 20px;
+            --radius-xl: 24px;
+            --radius-full: 9999px;
+            --space-xs: 4px;
+            --space-sm: 8px;
+            --space-md: 16px;
+            --space-lg: 24px;
+            --font-display: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'PingFang SC', 'Noto Sans SC', sans-serif;
+            --font-body: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'PingFang SC', 'Noto Sans SC', 'Helvetica Neue', sans-serif;
+            --text-xs: 12px;
+            --text-sm: 13px;
+            --text-base: 14px;
+            --text-subhead: 16px;
+            --text-heading: 18px;
+            --text-title: 24px;
+            --weight-regular: 400;
+            --weight-medium: 500;
+            --weight-bold: 600;
+            --safe-bottom: env(safe-area-inset-bottom, 0px);
+        }
+        *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+        body{font-family:var(--font-body);background:var(--bg-main);color:var(--text-primary);line-height:1.6;min-height:100vh;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+
+        .bg-orb{position:fixed;top:0;left:0;right:0;bottom:0;z-index:-1;overflow:hidden;background:var(--bg-main)}
+        .bg-orb::before{content:'';position:absolute;top:-120px;left:-80px;width:320px;height:320px;background:radial-gradient(circle,rgba(102,126,234,0.25) 0%,transparent 70%);border-radius:50%}
+        .bg-orb::after{content:'';position:absolute;bottom:-60px;right:-40px;width:260px;height:260px;background:radial-gradient(circle,rgba(168,85,247,0.2) 0%,transparent 70%);border-radius:50%}
+        .bg-orb-2{position:absolute;top:40%;left:60%;width:200px;height:200px;background:radial-gradient(ellipse at center,rgba(0,217,255,0.12) 0%,transparent 50%);border-radius:50%}
+
+        .container{max-width:420px;margin:0 auto;padding:0 var(--space-md);padding-bottom:100px;min-height:100vh;position:relative}
+
+        .header{padding:var(--space-lg) 0 var(--space-md);position:sticky;top:0;background:rgba(245,247,250,0.85);backdrop-filter:blur(var(--glass-blur));-webkit-backdrop-filter:blur(var(--glass-blur));z-index:100}
+        .header-inner{display:flex;align-items:center;justify-content:space-between}
+        .header-title{font-family:var(--font-display);font-size:var(--text-heading);font-weight:var(--weight-bold);color:var(--text-primary);letter-spacing:-0.02em;display:flex;align-items:center;gap:10px}
+        .header-title i{font-size:20px;color:var(--primary-solid)}
+        .header-actions{display:flex;gap:10px}
+        .icon-btn,.back-btn{width:40px;height:40px;border-radius:var(--radius-sm);background:var(--bg-card);border:none;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all 0.25s ease;color:var(--text-secondary);font-size:20px;box-shadow:0 2px 10px rgba(102,126,234,0.08)}
+        .icon-btn:hover,.back-btn:hover{transform:translateY(-2px);box-shadow:0 6px 20px var(--shadow-blue)}
+        .icon-btn:active,.back-btn:active{transform:scale(0.92)}
+        .icon-btn:focus-visible,.back-btn:focus-visible{outline:2px solid var(--primary-solid);outline-offset:2px}
+        .page-title{font-family:var(--font-display);font-size:var(--text-heading);font-weight:var(--weight-bold);color:var(--text-primary);letter-spacing:-0.02em}
+
+        .section-label{display:flex;align-items:center;gap:10px;font-family:var(--font-display);font-size:var(--text-heading);font-weight:var(--weight-bold);color:var(--text-primary);margin-bottom:var(--space-md);letter-spacing:-0.01em}
+        .section-label i{font-size:20px;color:var(--primary-solid)}
+
+        /* Date Tabs */
+        .date-tabs{display:flex;background:var(--bg-card);border-radius:var(--radius-md);padding:4px;margin-bottom:var(--space-lg);box-shadow:0 4px 20px rgba(102,126,234,0.10),0 2px 8px rgba(0,0,0,0.03);border:1px solid rgba(255,255,255,0.8)}
+        .date-tab{flex:1;text-align:center;padding:10px 0;border-radius:var(--radius-sm);font-size:var(--text-base);font-weight:var(--weight-medium);color:var(--text-light);cursor:pointer;transition:all 0.25s ease;border:none;background:transparent;font-family:var(--font-body)}
+        .date-tab.active{background:var(--primary-grad);color:var(--text-white);box-shadow:0 4px 12px var(--shadow-blue)}
+        .date-tab:hover:not(.active){background:rgba(102,126,234,0.06)}
+        .date-tab:active{transform:scale(0.97)}
+        .date-tab:focus-visible{outline:2px solid var(--primary-solid);outline-offset:2px}
+
+        /* Overview Card */
+        .overview-card{background:var(--primary-grad);border-radius:var(--radius-xl);padding:var(--space-lg);margin-bottom:var(--space-lg);position:relative;overflow:hidden;box-shadow:0 12px 40px var(--shadow-purple)}
+        .overview-card::before{content:'';position:absolute;top:-60%;right:-20%;width:220px;height:220px;background:radial-gradient(circle,rgba(255,255,255,0.12) 0%,transparent 70%);border-radius:50%}
+        .overview-card::after{content:'';position:absolute;bottom:-40%;left:-10%;width:180px;height:180px;background:radial-gradient(circle,rgba(0,217,255,0.15) 0%,transparent 70%);border-radius:50%}
+        .overview-content{position:relative;z-index:1}
+        .overview-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:20px}
+        .overview-header h2{font-family:var(--font-display);font-size:20px;font-weight:var(--weight-bold);color:var(--text-white);letter-spacing:-0.01em}
+        .overview-header .date-label{font-size:var(--text-xs);color:rgba(255,255,255,0.7);margin-top:4px}
+        .overview-score{text-align:right}
+        .overview-score .score-value{font-family:var(--font-display);font-size:36px;font-weight:var(--weight-bold);color:var(--text-white);line-height:1}
+        .overview-score .score-label{font-size:var(--text-xs);color:rgba(255,255,255,0.7);margin-top:4px}
+
+        .overview-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+        .overview-stat{text-align:center;background:rgba(255,255,255,0.18);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-radius:var(--radius-md);padding:12px 6px;border:1px solid rgba(255,255,255,0.2)}
+        .overview-stat .value{font-family:var(--font-display);font-size:20px;font-weight:var(--weight-bold);color:var(--text-white);line-height:1;display:block}
+        .overview-stat .label{font-size:10px;color:rgba(255,255,255,0.8);margin-top:6px;display:block}
+
+        /* Trend Chart */
+        .chart-card{background:var(--bg-card);border-radius:var(--radius-lg);padding:var(--space-md);margin-bottom:var(--space-lg);border:1px solid rgba(255,255,255,0.8);box-shadow:0 4px 20px rgba(102,126,234,0.10),0 2px 8px rgba(0,0,0,0.03)}
+        .chart-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:var(--space-md)}
+        .chart-header h3{font-family:var(--font-display);font-size:var(--text-subhead);font-weight:var(--weight-bold);display:flex;align-items:center;gap:8px}
+        .chart-header h3 i{color:var(--primary-solid)}
+        .chart-unit{font-size:var(--text-xs);color:var(--text-light)}
+        .chart-area{position:relative;height:160px;margin:0 -4px}
+        .chart-svg{width:100%;height:100%}
+        .chart-x-labels{display:flex;justify-content:space-between;margin-top:12px;padding:0 4px}
+        .chart-x-label{font-size:10px;color:var(--text-light);flex:1;text-align:center}
+
+        /* Metric Tabs for Chart */
+        .chart-metric-tabs{display:flex;gap:8px;margin-bottom:var(--space-md)}
+        .chart-metric-tab{padding:6px 14px;border-radius:var(--radius-full);font-size:var(--text-xs);font-weight:var(--weight-medium);color:var(--text-light);cursor:pointer;transition:all 0.2s ease;border:1px solid rgba(107,114,128,0.15);background:transparent;font-family:var(--font-body)}
+        .chart-metric-tab.active{background:linear-gradient(135deg,rgba(102,126,234,0.10) 0%,rgba(168,85,247,0.06) 100%);border-color:transparent;color:var(--primary-solid);box-shadow:0 2px 8px rgba(102,126,234,0.08)}
+        .chart-metric-tab:hover:not(.active){border-color:rgba(102,126,234,0.3)}
+        .chart-metric-tab:active{transform:scale(0.95)}
+        .chart-metric-tab:focus-visible{outline:2px solid var(--primary-solid);outline-offset:2px}
+
+        /* Detail List */
+        .detail-card{background:var(--bg-card);border-radius:var(--radius-lg);padding:var(--space-md);margin-bottom:var(--space-lg);border:1px solid rgba(255,255,255,0.8);box-shadow:0 4px 20px rgba(102,126,234,0.10),0 2px 8px rgba(0,0,0,0.03)}
+        .detail-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:var(--space-md)}
+        .detail-header h3{font-family:var(--font-display);font-size:var(--text-subhead);font-weight:var(--weight-bold);display:flex;align-items:center;gap:8px}
+        .detail-header h3 i{color:var(--primary-solid)}
+        .detail-view-all{font-size:var(--text-sm);color:var(--text-light);cursor:pointer;transition:all 0.2s ease;border:none;background:transparent;font-family:var(--font-body);padding:4px}
+        .detail-view-all:hover{color:var(--primary-solid)}
+        .detail-view-all:focus-visible{outline:2px solid var(--primary-solid);outline-offset:2px}
+
+        .detail-item{display:flex;align-items:center;padding:14px 0;border-bottom:1px solid rgba(107,114,128,0.08);cursor:pointer;transition:all 0.2s ease}
+        .detail-item:last-child{border-bottom:none;padding-bottom:0}
+        .detail-item:first-child{padding-top:0}
+        .detail-item:hover{padding-left:8px}
+        .detail-item:active{background:rgba(102,126,234,0.04);border-radius:var(--radius-sm)}
+        .detail-item:focus-visible{outline:2px solid var(--primary-solid);outline-offset:2px;border-radius:var(--radius-sm)}
+        .detail-icon{width:44px;height:44px;border-radius:var(--radius-sm);display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;margin-right:14px}
+        .detail-icon.weight{background:linear-gradient(135deg,rgba(102,126,234,0.12) 0%,rgba(168,85,247,0.08) 100%);color:var(--primary-solid)}
+        .detail-icon.heart{background:linear-gradient(135deg,rgba(236,72,153,0.10) 0%,rgba(168,85,247,0.06) 100%);color:var(--pink)}
+        .detail-icon.steps{background:linear-gradient(135deg,rgba(0,217,255,0.10) 0%,rgba(168,85,247,0.06) 100%);color:#5B8DEF}
+        .detail-icon.sleep{background:linear-gradient(135deg,rgba(102,126,234,0.12) 0%,rgba(168,85,247,0.08) 100%);color:var(--primary-solid)}
+        .detail-icon.water{background:linear-gradient(135deg,rgba(0,217,255,0.10) 0%,rgba(168,85,247,0.06) 100%);color:#5B8DEF}
+        .detail-info{flex:1}
+        .detail-info .name{font-size:var(--text-base);font-weight:var(--weight-medium);color:var(--text-primary)}
+        .detail-info .desc{font-size:var(--text-xs);color:var(--text-light);margin-top:2px}
+        .detail-value{text-align:right}
+        .detail-value .num{font-family:var(--font-display);font-size:var(--text-subhead);font-weight:var(--weight-bold);color:var(--text-primary)}
+        .detail-value .num span{font-size:12px;font-weight:var(--weight-regular);color:var(--text-light)}
+        .detail-value .trend{font-size:var(--text-xs);color:var(--text-secondary);margin-top:2px}
+        .detail-value .trend.up{color:#5B8DEF}
+        .detail-value .trend.down{color:var(--primary-solid)}
+
+        /* Bottom Nav */
+        .bottom-nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:calc(100% - 32px);max-width:388px;height:calc(68px + var(--safe-bottom));background:var(--glass-bg);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);border:1px solid rgba(255,255,255,0.6);border-bottom:none;border-radius:var(--radius-lg) var(--radius-lg) 0 0;display:flex;align-items:center;justify-content:space-around;padding-bottom:var(--safe-bottom);z-index:1000;box-shadow:0 -4px 24px rgba(102,126,234,0.08)}
+        .nav-item{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 18px;cursor:pointer;transition:all 0.2s ease;position:relative;user-select:none}
+        .nav-item i{font-size:22px;color:var(--text-light);transition:all 0.2s}
+        .nav-item span{font-size:11px;color:var(--text-light);font-weight:var(--weight-medium);transition:all 0.2s}
+        .nav-item.active i,.nav-item.active span{color:var(--primary-solid)}
+        .nav-item.active::after{content:'';position:absolute;bottom:-2px;width:20px;height:3px;background:var(--primary-grad);border-radius:3px 3px 0 0}
+        .nav-item:hover i{transform:translateY(-2px)}
+        .nav-item:active{transform:scale(0.92)}
+        .nav-item:focus-visible{outline:2px solid var(--primary-solid);outline-offset:2px;border-radius:var(--radius-sm)}
+
+        @keyframes fadeSlideUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+        .overview-card{animation:fadeSlideUp 0.4s ease forwards}
+        .chart-card{animation:fadeSlideUp 0.4s ease 0.10s forwards;opacity:0}
+        .detail-card{animation:fadeSlideUp 0.4s ease 0.20s forwards;opacity:0}
+
+        @media (prefers-reduced-motion:reduce){
+            .overview-card,.chart-card,.detail-card{animation:none;opacity:1!important}
+        }
+    </style>
+</head>
+<body>
+
+<div class="bg-orb" aria-hidden="true"><div class="bg-orb-2"></div></div>
+
+<div class="container">
+    <!-- Header -->
+    <header class="header" role="banner">
+        <div class="header-inner">
+            <div style="display:flex;align-items:center;gap:10px">
+                <button type="button" class="back-btn" aria-label="返回首页" onclick="history.back()"><i class="fas fa-chevron-left"></i></button>
+                <span class="page-title">健康数据</span>
+            </div>
+            <div class="header-actions">
+                <button type="button" class="icon-btn" aria-label="消息"><i class="fas fa-bell"></i></button>
+                <button type="button" class="icon-btn" aria-label="分享"><i class="fas fa-share-nodes"></i></button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Date Tabs -->
+        <section aria-label="数据时间范围">
+            <div class="date-tabs" role="tablist">
+                <button type="button" class="date-tab" role="tab" aria-selected="false" aria-controls="panel-day" onclick="switchDateTab(this,'day')">日</button>
+                <button type="button" class="date-tab" role="tab" aria-selected="false" aria-controls="panel-week" onclick="switchDateTab(this,'week')">周</button>
+                <button type="button" class="date-tab active" role="tab" aria-selected="true" aria-controls="panel-month" onclick="switchDateTab(this,'month')">月</button>
+            </div>
+        </section>
+
+        <!-- Overview Score Card -->
+        <section aria-label="健康综合评分">
+            <div class="overview-card">
+                <div class="overview-content">
+                    <div class="overview-header">
+                        <div>
+                            <h2>三月健康报告</h2>
+                            <p class="date-label">2026年3月 · 共31天</p>
+                        </div>
+                        <div class="overview-score">
+                            <span class="score-value" aria-label="综合评分88分">88</span>
+                            <p class="score-label">综合评分</p>
+                        </div>
+                    </div>
+                    <div class="overview-stats">
+                        <div class="overview-stat">
+                            <span class="value" aria-label="平均体重68.5公斤">68.5</span>
+                            <span class="label">体重(kg)</span>
+                        </div>
+                        <div class="overview-stat">
+                            <span class="value" aria-label="平均心率72">72</span>
+                            <span class="label">心率(bpm)</span>
+                        </div>
+                        <div class="overview-stat">
+                            <span class="value" aria-label="日均步数5575">5,575</span>
+                            <span class="label">日均步数</span>
+                        </div>
+                        <div class="overview-stat">
+                            <span class="value" aria-label="平均睡眠7.5小时">7.5</span>
+                            <span class="label">睡眠(h)</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Trend Chart -->
+        <section aria-label="趋势图表">
+            <div class="chart-card">
+                <div class="chart-header">
+                    <h3><i class="fas fa-chart-line" aria-hidden="true"></i> 体重趋势</h3>
+                    <span class="chart-unit">单位：kg</span>
+                </div>
+                <div class="chart-metric-tabs">
+                    <button type="button" class="chart-metric-tab active" onclick="switchMetric(this,'weight')">体重</button>
+                    <button type="button" class="chart-metric-tab" onclick="switchMetric(this,'heart')">心率</button>
+                    <button type="button" class="chart-metric-tab" onclick="switchMetric(this,'steps')">步数</button>
+                    <button type="button" class="chart-metric-tab" onclick="switchMetric(this,'sleep')">睡眠</button>
+                </div>
+                <div class="chart-area">
+                    <svg class="chart-svg" viewBox="0 0 340 160" preserveAspectRatio="none" aria-label="体重趋势折线图">
+                        <!-- Grid lines -->
+                        <line x1="0" y1="30" x2="340" y2="30" stroke="rgba(107,114,128,0.08)" stroke-width="1"/>
+                        <line x1="0" y1="60" x2="340" y2="60" stroke="rgba(107,114,128,0.08)" stroke-width="1"/>
+                        <line x1="0" y1="90" x2="340" y2="90" stroke="rgba(107,114,128,0.08)" stroke-width="1"/>
+                        <line x1="0" y1="120" x2="340" y2="120" stroke="rgba(107,114,128,0.08)" stroke-width="1"/>
+                        <line x1="0" y1="150" x2="340" y2="150" stroke="rgba(107,114,128,0.08)" stroke-width="1"/>
+                        <!-- Area fill -->
+                        <defs>
+                            <linearGradient id="areaGrad" x1="0" y1="0" x2="0" y2="1">
+                                <stop offset="0%" stop-color="rgba(102,126,234,0.25)"/>
+                                <stop offset="100%" stop-color="rgba(102,126,234,0.02)"/>
+                            </linearGradient>
+                        </defs>
+                        <path d="M0,95 L20,88 L45,90 L70,82 L95,85 L120,78 L145,80 L170,72 L195,75 L220,68 L245,70 L270,65 L295,68 L320,60 L340,62 L340,150 L0,150 Z"
+                              fill="url(#areaGrad)"/>
+                        <!-- Line -->
+                        <polyline points="0,95 20,88 45,90 70,82 95,85 120,78 145,80 170,72 195,75 220,68 245,70 270,65 295,68 320,60 340,62"
+                                  fill="none" stroke="url(#areaGradLine)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        <defs>
+                            <linearGradient id="areaGradLine" x1="0" y1="0" x2="1" y2="0">
+                                <stop offset="0%" stop-color="#667EEA"/>
+                                <stop offset="100%" stop-color="#764BA2"/>
+                            </linearGradient>
+                        </defs>
+                        <!-- Dots -->
+                        <circle cx="270" cy="65" r="4" fill="#667EEA" stroke="#fff" stroke-width="2"/>
+                        <circle cx="320" cy="60" r="5" fill="#667EEA" stroke="#fff" stroke-width="2.5"/>
+                        <!-- Latest value annotation -->
+                        <rect x="308" y="38" width="34" height="20" rx="6" fill="rgba(102,126,234,0.12)"/>
+                        <text x="325" y="52" text-anchor="middle" font-size="11" fill="#667EEA" font-weight="600">68.5</text>
+                    </svg>
+                </div>
+                <div class="chart-x-labels">
+                    <span class="chart-x-label">3/1</span>
+                    <span class="chart-x-label">3/8</span>
+                    <span class="chart-x-label">3/15</span>
+                    <span class="chart-x-label">3/22</span>
+                    <span class="chart-x-label">3/31</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Detail List -->
+        <section aria-label="各项数据明细">
+            <div class="detail-card">
+                <div class="detail-header">
+                    <h3><i class="fas fa-table-cells-large" aria-hidden="true"></i> 数据明细</h3>
+                    <button type="button" class="detail-view-all" aria-label="查看全部数据历史">查看全部 <i class="fas fa-chevron-right" style="font-size:10px;margin-left:4px"></i></button>
+                </div>
+
+                <div class="detail-item" tabindex="0" role="button" aria-label="体重详情" onclick="alert('体重详情')" onkeydown="handleEnter(event)">
+                    <div class="detail-icon weight"><i class="fas fa-weight-scale" aria-hidden="true"></i></div>
+                    <div class="detail-info">
+                        <div class="name">体重</div>
+                        <div class="desc">较上月 -1.2kg</div>
+                    </div>
+                    <div class="detail-value">
+                        <div class="num">68.5 <span>kg</span></div>
+                        <div class="trend down"><i class="fas fa-arrow-down" style="font-size:10px;margin-right:2px"></i> 下降趋势</div>
+                    </div>
+                </div>
+
+                <div class="detail-item" tabindex="0" role="button" aria-label="心率详情" onclick="alert('心率详情')" onkeydown="handleEnter(event)">
+                    <div class="detail-icon heart"><i class="fas fa-heart-pulse" aria-hidden="true"></i></div>
+                    <div class="detail-info">
+                        <div class="name">静息心率</div>
+                        <div class="desc">较上月 -3bpm</div>
+                    </div>
+                    <div class="detail-value">
+                        <div class="num">72 <span>bpm</span></div>
+                        <div class="trend down"><i class="fas fa-arrow-down" style="font-size:10px;margin-right:2px"></i> 趋于平稳</div>
+                    </div>
+                </div>
+
+                <div class="detail-item" tabindex="0" role="button" aria-label="步数详情" onclick="alert('步数详情')" onkeydown="handleEnter(event)">
+                    <div class="detail-icon steps"><i class="fas fa-shoe-prints" aria-hidden="true"></i></div>
+                    <div class="detail-info">
+                        <div class="name">步数</div>
+                        <div class="desc">日均 5,575 步</div>
+                    </div>
+                    <div class="detail-value">
+                        <div class="num">168,250 <span>步</span></div>
+                        <div class="trend up"><i class="fas fa-arrow-up" style="font-size:10px;margin-right:2px"></i> 较上月 +8%</div>
+                    </div>
+                </div>
+
+                <div class="detail-item" tabindex="0" role="button" aria-label="睡眠详情" onclick="alert('睡眠详情')" onkeydown="handleEnter(event)">
+                    <div class="detail-icon sleep"><i class="fas fa-bed" aria-hidden="true"></i></div>
+                    <div class="detail-info">
+                        <div class="name">睡眠</div>
+                        <div class="desc">平均入睡时间 23:15</div>
+                    </div>
+                    <div class="detail-value">
+                        <div class="num">7.5 <span>h</span></div>
+                        <div class="trend up"><i class="fas fa-arrow-up" style="font-size:10px;margin-right:2px"></i> 较上月 +0.3h</div>
+                    </div>
+                </div>
+
+                <div class="detail-item" tabindex="0" role="button" aria-label="饮水详情" onclick="alert('饮水详情')" onkeydown="handleEnter(event)">
+                    <div class="detail-icon water"><i class="fas fa-droplet" aria-hidden="true"></i></div>
+                    <div class="detail-info">
+                        <div class="name">饮水</div>
+                        <div class="desc">日均 1,620ml</div>
+                    </div>
+                    <div class="detail-value">
+                        <div class="num">1,620 <span>ml</span></div>
+                        <div class="trend up"><i class="fas fa-arrow-up" style="font-size:10px;margin-right:2px"></i> 较上月 +12%</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+</div>
+
+<!-- Bottom Nav -->
+<nav class="bottom-nav">
+    <div class="nav-item" onclick="navigateTo('home')" tabindex="0" role="button" aria-label="首页" onkeydown="handleEnter(event)"><i class="fas fa-house"></i><span>首页</span></div>
+    <div class="nav-item" onclick="navigateTo('diet')" tabindex="0" role="button" aria-label="饮食" onkeydown="handleEnter(event)"><i class="fas fa-utensils"></i><span>饮食</span></div>
+    <div class="nav-item active"><i class="fas fa-chart-simple"></i><span>数据</span></div>
+    <div class="nav-item" onclick="navigateTo('profile')" tabindex="0" role="button" aria-label="我的" onkeydown="handleEnter(event)"><i class="fas fa-user-circle"></i><span>我的</span></div>
+</nav>
+
+<script>
+    function switchDateTab(el, period) {
+        document.querySelectorAll('.date-tab').forEach(function(t) { t.classList.remove('active'); t.setAttribute('aria-selected','false'); });
+        el.classList.add('active');
+        el.setAttribute('aria-selected','true');
+    }
+    function switchMetric(el, metric) {
+        document.querySelectorAll('.chart-metric-tab').forEach(function(t) { t.classList.remove('active'); });
+        el.classList.add('active');
+    }
+    // navigateTo()、handleEnter() 由 js/navigation.js 统一管理
+    document.querySelectorAll('.overview-stat, .detail-item[tabindex]').forEach(function(el) {
+        el.addEventListener('keydown', handleEnter);
+    });
+</script>
+
+</body>
+</html>

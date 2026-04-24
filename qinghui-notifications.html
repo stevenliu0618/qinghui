@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>清晖健康助手 - 通知</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.bootcdn.net/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script src="js/navigation.js"></script>
+    <style>
+        :root {
+            --primary-grad: linear-gradient(135deg, #667EEA 0%, #764BA2 100%);
+            --primary-solid: #6B5CE7;
+            --primary-start: #667EEA;
+            --primary-end: #764BA2;
+            --cyan: #00D9FF;
+            --purple: #A855F7;
+            --pink: #EC4899;
+            --bg-main: #F5F7FA;
+            --bg-card: #FFFFFF;
+            --glass-bg: rgba(255,255,255,0.65);
+            --text-primary: #1A1A2E;
+            --text-secondary: #6B7280;
+            --text-light: #6E7388;
+            --text-white: #FFFFFF;
+            --shadow-purple: rgba(147,112,219,0.3);
+            --shadow-blue: rgba(102,126,234,0.25);
+            --glass-blur: 20px;
+            --glass-border: 1px solid rgba(255,255,255,0.5);
+            --radius-sm: 8px;
+            --radius-md: 16px;
+            --radius-lg: 20px;
+            --radius-xl: 24px;
+            --radius-full: 9999px;
+            --space-xs: 4px;
+            --space-sm: 8px;
+            --space-md: 16px;
+            --space-lg: 24px;
+            --font-display: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'PingFang SC', 'Noto Sans SC', sans-serif;
+            --font-body: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'PingFang SC', 'Noto Sans SC', 'Helvetica Neue', sans-serif;
+            --text-xs: 12px;
+            --text-sm: 13px;
+            --text-base: 14px;
+            --text-subhead: 16px;
+            --text-heading: 18px;
+            --text-title: 24px;
+            --weight-regular: 400;
+            --weight-medium: 500;
+            --weight-bold: 600;
+            --safe-bottom: env(safe-area-inset-bottom, 0px);
+        }
+        *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+        body{font-family:var(--font-body);background:var(--bg-main);color:var(--text-primary);line-height:1.6;min-height:100vh;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+
+        .bg-orb{position:fixed;top:0;left:0;right:0;bottom:0;z-index:-1;overflow:hidden;background:var(--bg-main)}
+        .bg-orb::before{content:'';position:absolute;top:-120px;left:-80px;width:320px;height:320px;background:radial-gradient(circle,rgba(102,126,234,0.25) 0%,transparent 70%);border-radius:50%}
+        .bg-orb::after{content:'';position:absolute;bottom:-60px;right:-40px;width:260px;height:260px;background:radial-gradient(circle,rgba(168,85,247,0.2) 0%,transparent 70%);border-radius:50%}
+        .bg-orb-2{position:absolute;top:40%;left:60%;width:200px;height:200px;background:radial-gradient(ellipse at center,rgba(0,217,255,0.12) 0%,transparent 50%);border-radius:50%}
+
+        .container{max-width:420px;margin:0 auto;padding:0 var(--space-md);padding-bottom:100px;min-height:100vh;position:relative}
+
+        /* ===== Header ===== */
+        .header{padding:var(--space-lg) 0 var(--space-md);position:sticky;top:0;background:rgba(245,247,250,0.85);backdrop-filter:blur(var(--glass-blur));-webkit-backdrop-filter:blur(var(--glass-blur));z-index:100}
+        .header-inner{display:flex;align-items:center;justify-content:space-between}
+        .back-btn{width:40px;height:40px;border-radius:var(--radius-sm);background:var(--bg-card);border:none;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all 0.25s ease;color:var(--text-secondary);font-size:20px;box-shadow:0 2px 10px rgba(102,126,234,0.08)}
+        .back-btn:hover{transform:translateY(-2px);box-shadow:0 6px 20px var(--shadow-blue)}
+        .back-btn:active{transform:scale(0.92)}
+        .back-btn:focus-visible{outline:2px solid var(--primary-solid);outline-offset:2px}
+        .page-title{font-family:var(--font-display);font-size:var(--text-heading);font-weight:var(--weight-bold);color:var(--text-primary);letter-spacing:-0.02em}
+        .header-action{font-size:var(--text-sm);color:var(--primary-solid);font-weight:var(--weight-medium);background:none;border:none;cursor:pointer;padding:8px 4px;transition:all 0.2s ease;font-family:var(--font-body)}
+        .header-action:hover{opacity:0.8}
+        .header-action:active{transform:scale(0.95)}
+        .header-action:focus-visible{outline:2px solid var(--primary-solid);outline-offset:2px;border-radius:var(--radius-sm)}
+
+        /* ===== Category Tabs ===== */
+        .tab-bar{display:flex;gap:var(--space-sm);margin-bottom:var(--space-lg);padding:4px;background:rgba(107,114,128,0.06);border-radius:var(--radius-md)}
+        .tab-btn{flex:1;padding:var(--space-sm) var(--space-md);text-align:center;font-size:var(--text-sm);font-weight:var(--weight-medium);color:var(--text-secondary);background:transparent;border:none;border-radius:var(--radius-sm);cursor:pointer;transition:all 0.25s ease;font-family:var(--font-body)}
+        .tab-btn.active{background:var(--bg-card);color:var(--primary-solid);box-shadow:0 2px 8px rgba(102,126,234,0.12)}
+        .tab-btn:hover{color:var(--text-primary)}
+        .tab-btn:active{transform:scale(0.97)}
+        .tab-btn:focus-visible{outline:2px solid var(--primary-solid);outline-offset:2px}
+
+        /* ===== Notification List ===== */
+        .notif-list{display:flex;flex-direction:column;gap:var(--space-sm)}
+        .notif-item{display:flex;gap:14px;padding:var(--space-md);background:var(--bg-card);border-radius:var(--radius-md);transition:all 0.25s ease;border:1px solid rgba(255,255,255,0.8);box-shadow:0 4px 20px rgba(102,126,234,0.10),0 2px 8px rgba(0,0,0,0.03);cursor:pointer;position:relative}
+        .notif-item.unread{border-left:3px solid var(--primary-solid)}
+        .notif-item:hover{transform:translateY(-2px);box-shadow:0 8px 30px var(--shadow-blue),0 4px 12px rgba(0,0,0,0.04)}
+        .notif-item:active{transform:scale(0.98)}
+        .notif-item:focus-visible{outline:2px solid var(--primary-solid);outline-offset:2px}
+        .notif-item.unread{animation:fadeSlideUp 0.4s ease forwards}
+
+        .notif-icon{width:42px;height:42px;border-radius:var(--radius-sm);display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+        .notif-icon.blue{background:linear-gradient(135deg,rgba(102,126,234,0.12) 0%,rgba(168,85,247,0.08) 100%);color:var(--primary-solid)}
+        .notif-icon.green{background:linear-gradient(135deg,rgba(0,217,255,0.10) 0%,rgba(168,85,247,0.06) 100%);color:#5B8DEF}
+        .notif-icon.pink{background:linear-gradient(135deg,rgba(236,72,153,0.10) 0%,rgba(168,85,247,0.06) 100%);color:var(--pink)}
+        .notif-icon.amber{background:linear-gradient(135deg,rgba(245,158,11,0.10) 0%,rgba(168,85,247,0.06) 100%);color:#F59E0B}
+
+        .notif-content{flex:1;min-width:0}
+        .notif-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:4px}
+        .notif-title{font-size:var(--text-subhead);font-weight:var(--weight-medium);color:var(--text-primary);display:flex;align-items:center;gap:8px}
+        .notif-title .unread-dot{width:8px;height:8px;border-radius:50%;background:var(--primary-solid);flex-shrink:0}
+        .notif-time{font-size:var(--text-xs);color:var(--text-light);white-space:nowrap}
+        .notif-summary{font-size:var(--text-sm);color:var(--text-secondary);line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+        .notif-item.read .notif-title{color:var(--text-secondary)}
+        .notif-item.read .unread-dot{display:none}
+        .notif-item.read .notif-time{color:var(--text-light)}
+
+        /* ===== Bottom Nav ===== */
+        .bottom-nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:calc(100% - 32px);max-width:388px;height:calc(68px + var(--safe-bottom));background:var(--glass-bg);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);border:1px solid rgba(255,255,255,0.6);border-bottom:none;border-radius:var(--radius-lg) var(--radius-lg) 0 0;display:flex;align-items:center;justify-content:space-around;padding-bottom:var(--safe-bottom);z-index:1000;box-shadow:0 -4px 24px rgba(102,126,234,0.08)}
+        .nav-item{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 18px;cursor:pointer;transition:all 0.2s ease;position:relative;user-select:none}
+        .nav-item i{font-size:22px;color:var(--text-light);transition:all 0.2s}
+        .nav-item span{font-size:11px;color:var(--text-light);font-weight:var(--weight-medium);transition:all 0.2s}
+        .nav-item.active i,.nav-item.active span{color:var(--primary-solid)}
+        .nav-item.active::after{content:'';position:absolute;bottom:-2px;width:20px;height:3px;background:var(--primary-grad);border-radius:3px 3px 0 0}
+        .nav-item:hover i{transform:translateY(-2px)}
+        .nav-item:active{transform:scale(0.92)}
+        .nav-item:focus-visible{outline:2px solid var(--primary-solid);outline-offset:2px;border-radius:var(--radius-sm)}
+
+        /* ===== Animations ===== */
+        @keyframes fadeSlideUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+        .tab-bar{animation:fadeSlideUp 0.4s ease forwards}
+        .notif-item:nth-child(1){animation:fadeSlideUp 0.4s ease 0.05s forwards;opacity:0}
+        .notif-item:nth-child(2){animation:fadeSlideUp 0.4s ease 0.10s forwards;opacity:0}
+        .notif-item:nth-child(3){animation:fadeSlideUp 0.4s ease 0.15s forwards;opacity:0}
+        .notif-item:nth-child(4){animation:fadeSlideUp 0.4s ease 0.20s forwards;opacity:0}
+        .notif-item:nth-child(5){animation:fadeSlideUp 0.4s ease 0.25s forwards;opacity:0}
+        .notif-item:nth-child(6){animation:fadeSlideUp 0.4s ease 0.30s forwards;opacity:0}
+        .notif-item:nth-child(7){animation:fadeSlideUp 0.4s ease 0.35s forwards;opacity:0}
+        .notif-item:nth-child(8){animation:fadeSlideUp 0.4s ease 0.40s forwards;opacity:0}
+
+        @media (prefers-reduced-motion:reduce){
+            .tab-bar,.notif-item{animation:none;opacity:1!important}
+        }
+
+        /* ===== Empty State ===== */
+        .notif-empty{text-align:center;padding:60px 20px;color:var(--text-light)}
+        .notif-empty i{font-size:48px;color:rgba(107,114,128,0.2);margin-bottom:var(--space-md)}
+        .notif-empty p{font-size:var(--text-base);color:var(--text-secondary)}
+    </style>
+</head>
+<body>
+
+<div class="bg-orb" aria-hidden="true"><div class="bg-orb-2"></div></div>
+
+<div class="container">
+    <!-- Header -->
+    <header class="header" role="banner">
+        <div class="header-inner">
+            <button type="button" class="back-btn" aria-label="返回首页" onclick="navigateTo('home')" title="返回首页">
+                <i class="fas fa-chevron-left"></i>
+            </button>
+            <span class="page-title">通知</span>
+            <button type="button" class="header-action" id="markAllRead" aria-label="全部标记为已读" onclick="markAllRead()">
+                全部已读
+            </button>
+        </div>
+    </header>
+
+    <main>
+        <!-- Category Tabs -->
+        <section aria-label="通知分类">
+            <div class="tab-bar" role="tablist" aria-label="通知分类切换">
+                <button type="button" class="tab-btn active" role="tab" aria-selected="true" aria-controls="tab-all" data-tab="all" onclick="switchTab(this,'all')">全部</button>
+                <button type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="tab-health" data-tab="health" onclick="switchTab(this,'health')">健康提醒</button>
+                <button type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="tab-system" data-tab="system" onclick="switchTab(this,'system')">系统消息</button>
+            </div>
+        </section>
+
+        <!-- Notification List -->
+        <section aria-label="通知列表" class="notif-list" id="notifList">
+            <!-- 未读 - 健康提醒 -->
+            <div class="notif-item unread" role="button" tabindex="0" data-category="health" onclick="markRead(this)" onkeydown="handleNotifKey(event,this)">
+                <div class="notif-icon green"><i class="fas fa-droplet" aria-hidden="true"></i></div>
+                <div class="notif-content">
+                    <div class="notif-header">
+                        <div class="notif-title"><span class="unread-dot" aria-hidden="true"></span>饮水提醒</div>
+                        <span class="notif-time">3 分钟前</span>
+                    </div>
+                    <div class="notif-summary">你已近 2 小时没有饮水了，记得喝杯水补充水分 ~ 今日目标 2000ml，已完成 800ml。</div>
+                </div>
+            </div>
+
+            <!-- 未读 - 健康提醒 -->
+            <div class="notif-item unread" role="button" tabindex="0" data-category="health" onclick="markRead(this)" onkeydown="handleNotifKey(event,this)">
+                <div class="notif-icon pink"><i class="fas fa-person-running" aria-hidden="true"></i></div>
+                <div class="notif-content">
+                    <div class="notif-header">
+                        <div class="notif-title"><span class="unread-dot" aria-hidden="true"></span>运动提醒</div>
+                        <span class="notif-time">15 分钟前</span>
+                    </div>
+                    <div class="notif-summary">你预定的 "午间拉伸" 运动将在 30 分钟后开始，请做好准备。今日步数 5,575 步，继续保持！</div>
+                </div>
+            </div>
+
+            <!-- 未读 - 系统消息 -->
+            <div class="notif-item unread" role="button" tabindex="0" data-category="system" onclick="markRead(this)" onkeydown="handleNotifKey(event,this)">
+                <div class="notif-icon amber"><i class="fas fa-star" aria-hidden="true"></i></div>
+                <div class="notif-content">
+                    <div class="notif-header">
+                        <div class="notif-title"><span class="unread-dot" aria-hidden="true"></span>周报已生成</div>
+                        <span class="notif-time">1 小时前</span>
+                    </div>
+                    <div class="notif-summary">你的本周健康周报已生成，本周日均步数 5,200 步，环比上周提升 12%，点击查看完整报告。</div>
+                </div>
+            </div>
+
+            <!-- 已读 - 健康提醒 -->
+            <div class="notif-item read" role="button" tabindex="0" data-category="health" onclick="markRead(this)" onkeydown="handleNotifKey(event,this)">
+                <div class="notif-icon blue"><i class="fas fa-utensils" aria-hidden="true"></i></div>
+                <div class="notif-content">
+                    <div class="notif-header">
+                        <div class="notif-title">午餐提醒</div>
+                        <span class="notif-time">2 小时前</span>
+                    </div>
+                    <div class="notif-summary">午餐时间到 ~ 今日推荐减脂餐：清蒸鱼 + 西兰花 + 糙米饭，约 480 千卡。</div>
+                </div>
+            </div>
+
+            <!-- 已读 - 系统消息 -->
+            <div class="notif-item read" role="button" tabindex="0" data-category="system" onclick="markRead(this)" onkeydown="handleNotifKey(event,this)">
+                <div class="notif-icon blue"><i class="fas fa-robot" aria-hidden="true"></i></div>
+                <div class="notif-content">
+                    <div class="notif-header">
+                        <div class="notif-title">健康小福更新</div>
+                        <span class="notif-time">昨天</span>
+                    </div>
+                    <div class="notif-summary">AI 健康顾问 "健康小福" 已升级，新增饮食建议和运动推荐功能，快去体验吧！</div>
+                </div>
+            </div>
+
+            <!-- 已读 - 健康提醒 -->
+            <div class="notif-item read" role="button" tabindex="0" data-category="health" onclick="markRead(this)" onkeydown="handleNotifKey(event,this)">
+                <div class="notif-icon green"><i class="fas fa-bed" aria-hidden="true"></i></div>
+                <div class="notif-content">
+                    <div class="notif-header">
+                        <div class="notif-title">睡眠总结</div>
+                        <span class="notif-time">昨天</span>
+                    </div>
+                    <div class="notif-summary">你的昨日睡眠时长 7.5 小时，深睡占比 25%，睡眠质量优良。建议保持规律作息。</div>
+                </div>
+            </div>
+
+            <!-- 已读 - 系统消息 -->
+            <div class="notif-item read" role="button" tabindex="0" data-category="system" onclick="markRead(this)" onkeydown="handleNotifKey(event,this)">
+                <div class="notif-icon amber"><i class="fas fa-weight-scale" aria-hidden="true"></i></div>
+                <div class="notif-content">
+                    <div class="notif-header">
+                        <div class="notif-title">体重目标达成</div>
+                        <span class="notif-time">2 天前</span>
+                    </div>
+                    <div class="notif-summary">恭喜！你的体重连续 3 天保持在 68.5kg 以下，距离最终目标 65kg 还有 3.5kg，继续加油！</div>
+                </div>
+            </div>
+
+            <!-- 已读 - 健康提醒 -->
+            <div class="notif-item read" role="button" tabindex="0" data-category="health" onclick="markRead(this)" onkeydown="handleNotifKey(event,this)">
+                <div class="notif-icon pink"><i class="fas fa-heart-pulse" aria-hidden="true"></i></div>
+                <div class="notif-content">
+                    <div class="notif-header">
+                        <div class="notif-title">心率监测</div>
+                        <span class="notif-time">3 天前</span>
+                    </div>
+                    <div class="notif-summary">你的静息心率 72bpm 处于正常范围，近期运动强度适中，继续保持。</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Empty State (hidden by default) -->
+        <div class="notif-empty" id="emptyState" style="display:none">
+            <i class="fas fa-bell" aria-hidden="true"></i>
+            <p>暂无通知</p>
+        </div>
+    </main>
+</div>
+
+<!-- Bottom Nav -->
+<nav class="bottom-nav" aria-label="底部导航">
+    <div class="nav-item" role="button" tabindex="0" aria-label="首页" onclick="navigateTo('home')" onkeydown="handleEnter(event)"><i class="fas fa-house"></i><span>首页</span></div>
+    <div class="nav-item" role="button" tabindex="0" aria-label="饮食" onclick="navigateTo('diet')" onkeydown="handleEnter(event)"><i class="fas fa-utensils"></i><span>饮食</span></div>
+    <div class="nav-item" role="button" tabindex="0" aria-label="数据" onclick="navigateTo('data')" onkeydown="handleEnter(event)"><i class="fas fa-chart-simple"></i><span>数据</span></div>
+    <div class="nav-item" role="button" tabindex="0" aria-label="我的" onclick="navigateTo('profile')" onkeydown="handleEnter(event)"><i class="fas fa-user-circle"></i><span>我的</span></div>
+</nav>
+
+<script>
+    // navigateTo() 由 js/navigation.js 统一管理
+
+    function markRead(el) {
+        if (!el.classList.contains('unread')) return;
+        el.classList.remove('unread');
+        el.classList.add('read');
+        var dot = el.querySelector('.unread-dot');
+        if (dot) dot.style.display = 'none';
+        updateUnreadBadge();
+    }
+
+    function markAllRead() {
+        var unreadItems = document.querySelectorAll('.notif-item.unread');
+        unreadItems.forEach(function(el) {
+            el.classList.remove('unread');
+            el.classList.add('read');
+            var dot = el.querySelector('.unread-dot');
+            if (dot) dot.style.display = 'none';
+        });
+        updateUnreadBadge();
+    }
+
+    function updateUnreadBadge() {
+        var count = document.querySelectorAll('.notif-item.unread').length;
+        var btn = document.getElementById('markAllRead');
+        if (count === 0) {
+            btn.textContent = '已全部已读';
+            btn.disabled = true;
+            btn.style.opacity = '0.5';
+            btn.style.cursor = 'default';
+        }
+    }
+
+    function switchTab(el, tab) {
+        document.querySelectorAll('.tab-btn').forEach(function(t) {
+            t.classList.remove('active');
+            t.setAttribute('aria-selected', 'false');
+        });
+        el.classList.add('active');
+        el.setAttribute('aria-selected', 'true');
+
+        var items = document.querySelectorAll('.notif-item');
+        var visibleCount = 0;
+        items.forEach(function(item) {
+            var cat = item.getAttribute('data-category');
+            if (tab === 'all' || cat === tab) {
+                item.style.display = 'flex';
+                visibleCount++;
+            } else {
+                item.style.display = 'none';
+            }
+        });
+
+        var empty = document.getElementById('emptyState');
+        if (visibleCount === 0) {
+            empty.style.display = 'block';
+        } else {
+            empty.style.display = 'none';
+        }
+    }
+
+    function handleNotifKey(e, el) {
+        if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            markRead(el);
+        }
+    }
+
+    document.querySelectorAll('.nav-item').forEach(function(el) {
+        el.addEventListener('keydown', function(e) {
+            if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); }
+        });
+    });
+</script>
+
+</body>
+</html>

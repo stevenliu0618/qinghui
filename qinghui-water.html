@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>清晖健康 - 饮水记录</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.bootcdn.net/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script src="js/navigation.js"></script>
+    <style>
+        :root {
+            --primary-grad: linear-gradient(135deg, #667EEA 0%, #764BA2 100%);
+            --primary-solid: #6B5CE7;
+            --primary-start: #667EEA;
+            --primary-end: #764BA2;
+            --cyan: #00D9FF;
+            --purple: #A855F7;
+            --pink: #EC4899;
+            --bg-main: #F5F7FA;
+            --bg-card: #FFFFFF;
+            --glass-bg: rgba(255,255,255,0.65);
+            --text-primary: #1A1A2E;
+            --text-secondary: #6B7280;
+            --text-light: #6E7388;
+            --text-white: #FFFFFF;
+            --shadow-purple: rgba(147,112,219,0.3);
+            --shadow-blue: rgba(102,126,234,0.25);
+            --glass-blur: 20px;
+            --glass-border: 1px solid rgba(255,255,255,0.5);
+            --radius-sm: 8px;
+            --radius-md: 16px;
+            --radius-lg: 20px;
+            --radius-xl: 24px;
+            --radius-full: 9999px;
+            --space-xs: 4px;
+            --space-sm: 8px;
+            --space-md: 16px;
+            --space-lg: 24px;
+            --font-display: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'PingFang SC', 'Noto Sans SC', sans-serif;
+            --font-body: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'PingFang SC', 'Noto Sans SC', 'Helvetica Neue', sans-serif;
+            --text-xs: 12px;
+            --text-sm: 13px;
+            --text-base: 14px;
+            --text-subhead: 16px;
+            --text-heading: 18px;
+            --text-title: 24px;
+            --weight-regular: 400;
+            --weight-medium: 500;
+            --weight-bold: 600;
+            --safe-bottom: env(safe-area-inset-bottom, 0px);
+        }
+        *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+        body{font-family:var(--font-body);background:var(--bg-main);color:var(--text-primary);line-height:1.6;min-height:100vh;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;overflow-x:hidden}
+
+        .bg-orb{position:fixed;top:0;left:0;right:0;bottom:0;z-index:-1;overflow:hidden;background:var(--bg-main)}
+        .bg-orb::before{content:'';position:absolute;top:-120px;left:-80px;width:320px;height:320px;background:radial-gradient(circle,rgba(102,126,234,0.25) 0%,transparent 70%);border-radius:50%}
+        .bg-orb::after{content:'';position:absolute;bottom:-60px;right:-40px;width:260px;height:260px;background:radial-gradient(circle,rgba(168,85,247,0.2) 0%,transparent 70%);border-radius:50%}
+        .bg-orb-2{position:absolute;top:40%;left:60%;width:200px;height:200px;background:radial-gradient(ellipse at center,rgba(0,217,255,0.12) 0%,transparent 50%);border-radius:50%}
+
+        .container{max-width:420px;margin:0 auto;padding:0 var(--space-md);padding-bottom:100px;min-height:100vh;position:relative}
+
+        .header{padding:var(--space-md) 0 var(--space-md);position:sticky;top:0;background:rgba(245,247,250,0.85);backdrop-filter:blur(var(--glass-blur));-webkit-backdrop-filter:blur(var(--glass-blur));z-index:100}
+        .header-inner{display:flex;align-items:center;justify-content:space-between}
+        .header-left{display:flex;align-items:center;gap:12px}
+        .back-btn{width:40px;height:40px;border-radius:var(--radius-sm);background:var(--bg-card);border:none;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all 0.25s ease;color:var(--text-secondary);font-size:18px;box-shadow:0 2px 10px rgba(102,126,234,0.08)}
+        .back-btn:hover{transform:translateY(-2px);box-shadow:0 6px 20px var(--shadow-blue)}
+        .back-btn:active{transform:scale(0.92)}
+        .back-btn:focus-visible{outline:2px solid var(--primary-solid);outline-offset:2px}
+        .icon-btn{width:40px;height:40px;border-radius:var(--radius-sm);background:var(--bg-card);border:none;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all 0.25s ease;color:var(--text-secondary);font-size:20px;box-shadow:0 2px 10px rgba(102,126,234,0.08)}
+        .icon-btn:hover{transform:translateY(-2px);box-shadow:0 6px 20px var(--shadow-blue)}
+        .icon-btn:active{transform:scale(0.92)}
+        .icon-btn:focus-visible{outline:2px solid var(--primary-solid);outline-offset:2px}
+        .header-title{font-family:var(--font-display);font-size:var(--text-heading);font-weight:var(--weight-bold);color:var(--text-primary);letter-spacing:-0.02em}
+        .header-right{display:flex;gap:10px}
+
+        .water-hero{background:var(--bg-card);border-radius:var(--radius-xl);padding:var(--space-lg);margin-bottom:var(--space-lg);box-shadow:0 4px 20px rgba(102,126,234,0.10),0 2px 8px rgba(0,0,0,0.03);border:1px solid rgba(255,255,255,0.8);position:relative;overflow:hidden}
+        .water-hero::before{content:'';position:absolute;top:-40px;right:-30px;width:160px;height:160px;background:radial-gradient(circle,rgba(0,217,255,0.08) 0%,transparent 70%);border-radius:50%}
+
+        .water-hero-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:var(--space-lg);position:relative;z-index:1}
+        .water-hero-top h2{font-family:var(--font-display);font-size:var(--text-subhead);font-weight:var(--weight-bold);color:var(--text-primary);display:flex;align-items:center;gap:8px}
+        .water-hero-top h2 i{color:var(--primary-solid)}
+        .water-hero-top .goal-badge{font-size:var(--text-sm);color:var(--text-light);background:rgba(102,126,234,0.06);padding:6px 14px;border-radius:var(--radius-full)}
+
+        .water-ring-wrap{display:flex;flex-direction:column;align-items:center;position:relative;z-index:1;margin-bottom:var(--space-lg)}
+        .water-ring{position:relative;width:180px;height:180px;margin-bottom:var(--space-md)}
+        .water-ring svg{transform:rotate(-90deg)}
+        .water-ring .bg-circle{fill:none;stroke:rgba(102,126,234,0.10);stroke-width:10}
+        .water-ring .progress-circle{fill:none;stroke:url(#waterGrad);stroke-width:10;stroke-linecap:round;transition:stroke-dashoffset 1s ease}
+        .water-ring-center{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);text-align:center}
+        .water-ring-center .current{font-family:var(--font-display);font-size:42px;font-weight:var(--weight-bold);color:var(--text-primary);line-height:1;letter-spacing:-0.02em}
+        .water-ring-center .unit{font-size:var(--text-sm);color:var(--text-light);margin-top:4px}
+        .water-ring-center .target{font-size:var(--text-xs);color:var(--text-secondary);margin-top:8px}
+
+        .water-progress-bar{width:100%;height:6px;background:rgba(102,126,234,0.10);border-radius:3px;overflow:hidden;position:relative;z-index:1}
+        .water-progress-bar .fill{height:100%;background:var(--primary-grad);border-radius:3px;transition:width 1s ease;width:40%}
+
+        .add-water-section{margin-bottom:var(--space-lg)}
+        .add-water-label{font-family:var(--font-display);font-size:var(--text-subhead);font-weight:var(--weight-bold);color:var(--text-primary);margin-bottom:var(--space-md);display:flex;align-items:center;gap:8px}
+        .add-water-label i{color:var(--primary-solid);font-size:18px}
+        .add-water-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+        .add-water-btn{background:var(--bg-card);border:1px solid rgba(102,126,234,0.12);border-radius:var(--radius-md);padding:14px 0;display:flex;flex-direction:column;align-items:center;cursor:pointer;transition:all 0.25s ease;font-family:var(--font-body)}
+        .add-water-btn:hover{transform:translateY(-3px);box-shadow:0 8px 24px var(--shadow-blue);border-color:var(--primary-solid)}
+        .add-water-btn:active{transform:scale(0.94)}
+        .add-water-btn:focus-visible{outline:2px solid var(--primary-solid);outline-offset:2px}
+        .add-water-btn .amount{font-family:var(--font-display);font-size:var(--text-subhead);font-weight:var(--weight-bold);color:var(--primary-solid)}
+        .add-water-btn .unit{font-size:var(--text-xs);color:var(--text-light);margin-top:2px}
+        .add-water-btn .icon{margin-bottom:6px;font-size:20px;color:var(--cyan)}
+
+        .history-section{}
+        .history-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:var(--space-md)}
+        .history-header h3{font-family:var(--font-display);font-size:var(--text-subhead);font-weight:var(--weight-bold);display:flex;align-items:center;gap:8px}
+        .history-header h3 i{color:var(--primary-solid)}
+        .history-header .clear-btn{font-size:var(--text-sm);color:var(--text-light);background:none;border:none;cursor:pointer;transition:all 0.2s;font-family:var(--font-body)}
+        .history-header .clear-btn:hover{color:var(--primary-solid)}
+        .history-header .clear-btn:focus-visible{outline:2px solid var(--primary-solid);outline-offset:2px;border-radius:var(--radius-sm)}
+
+        .history-list{background:var(--bg-card);border-radius:var(--radius-lg);padding:var(--space-md);border:1px solid rgba(255,255,255,0.8);box-shadow:0 4px 20px rgba(102,126,234,0.10),0 2px 8px rgba(0,0,0,0.03)}
+        .history-item{display:flex;align-items:center;gap:14px;padding:12px 0;border-bottom:1px solid rgba(107,114,128,0.08)}
+        .history-item:last-child{border-bottom:none;padding-bottom:0}
+        .history-item:first-child{padding-top:0}
+        .history-time{font-size:var(--text-sm);color:var(--text-secondary);min-width:56px}
+        .history-dot-wrap{position:relative;display:flex;align-items:center;justify-content:center}
+        .history-dot{width:10px;height:10px;border-radius:50%;background:var(--primary-grad);flex-shrink:0;box-shadow:0 2px 6px rgba(102,126,234,0.3)}
+        .history-item:last-child .history-dot-wrap::after,.history-item:first-child .history-dot-wrap::before{display:none}
+        .history-content{flex:1;display:flex;align-items:center;justify-content:space-between}
+        .history-amount{font-weight:var(--weight-bold);color:var(--text-primary);font-size:var(--text-base)}
+        .history-amount span{font-weight:var(--weight-regular);color:var(--text-light);font-size:var(--text-sm)}
+        .history-tag{font-size:var(--text-xs);padding:3px 10px;border-radius:var(--radius-full);background:linear-gradient(135deg,rgba(0,217,255,0.08) 0%,rgba(168,85,247,0.04) 100%);color:#5B8DEF;font-weight:var(--weight-medium)}
+
+        .bottom-nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:calc(100% - 32px);max-width:388px;height:calc(68px + var(--safe-bottom));background:var(--glass-bg);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);border:1px solid rgba(255,255,255,0.6);border-bottom:none;border-radius:var(--radius-lg) var(--radius-lg) 0 0;display:flex;align-items:center;justify-content:space-around;padding-bottom:var(--safe-bottom);z-index:1000;box-shadow:0 -4px 24px rgba(102,126,234,0.08)}
+        .nav-item{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 18px;cursor:pointer;transition:all 0.2s ease;position:relative;user-select:none}
+        .nav-item i{font-size:22px;color:var(--text-light);transition:all 0.2s}
+        .nav-item span{font-size:11px;color:var(--text-light);font-weight:var(--weight-medium);transition:all 0.2s}
+        .nav-item.active i,.nav-item.active span{color:var(--primary-solid)}
+        .nav-item.active::after{content:'';position:absolute;bottom:-2px;width:20px;height:3px;background:var(--primary-grad);border-radius:3px 3px 0 0}
+        .nav-item:hover i{transform:translateY(-2px)}
+        .nav-item:active{transform:scale(0.92)}
+        .nav-item:focus-visible{outline:2px solid var(--primary-solid);outline-offset:2px;border-radius:var(--radius-sm)}
+
+        @keyframes fadeSlideUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+        .water-hero{animation:fadeSlideUp 0.4s ease forwards}
+        .add-water-section{animation:fadeSlideUp 0.4s ease 0.10s forwards;opacity:0}
+        .history-section{animation:fadeSlideUp 0.4s ease 0.15s forwards;opacity:0}
+
+        @media (prefers-reduced-motion:reduce){
+            .water-hero,.add-water-section,.history-section,.water-ring .progress-circle{animation:none;opacity:1!important;transition:none}
+        }
+    </style>
+</head>
+<body>
+
+<div class="bg-orb" aria-hidden="true"><div class="bg-orb-2"></div></div>
+
+<div class="container">
+    <!-- Header -->
+    <header class="header" role="banner">
+        <div class="header-inner">
+            <div class="header-left">
+                <button type="button" class="back-btn" onclick="goBack()" aria-label="返回首页"><i class="fas fa-chevron-left"></i></button>
+                <h1 class="header-title">饮水记录</h1>
+            </div>
+            <div class="header-right">
+                <button type="button" class="icon-btn" aria-label="通知"><i class="fas fa-bell"></i></button>
+                <button type="button" class="icon-btn" aria-label="更多选项"><i class="fas fa-ellipsis-vertical"></i></button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Water Goal Hero -->
+        <section aria-label="今日饮水目标">
+            <div class="water-hero">
+                <div class="water-hero-top">
+                    <h2><i class="fas fa-droplet" aria-hidden="true"></i> 今日饮水</h2>
+                    <span class="goal-badge" aria-label="目标2000毫升">目标 2000 ml</span>
+                </div>
+
+                <div class="water-ring-wrap">
+                    <div class="water-ring">
+                        <svg width="180" height="180" viewBox="0 0 180 180" aria-hidden="true">
+                            <defs>
+                                <linearGradient id="waterGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#667EEA"/>
+                                    <stop offset="100%" stop-color="#764BA2"/>
+                                </linearGradient>
+                            </defs>
+                            <circle class="bg-circle" cx="90" cy="90" r="72"/>
+                            <circle class="progress-circle" cx="90" cy="90" r="72"
+                                stroke-dasharray="452.39"
+                                stroke-dashoffset="271.43"
+                                style="stroke-dashoffset:271.43"/>
+                        </svg>
+                        <div class="water-ring-center">
+                            <div class="current">800</div>
+                            <div class="unit">已喝 (ml)</div>
+                            <div class="target">2,000 ml</div>
+                        </div>
+                    </div>
+                    <div class="water-progress-bar" role="progressbar" aria-valuenow="800" aria-valuemin="0" aria-valuemax="2000">
+                        <div class="fill" style="width:40%" aria-hidden="true"></div>
+                    </div>
+                </div>
+
+                <div class="water-hero-top" style="margin-bottom:0">
+                    <span style="font-size:var(--text-sm);color:var(--text-secondary)">剩余 <strong style="color:var(--primary-solid)">1,200 ml</strong></span>
+                    <span style="font-size:var(--text-sm);color:var(--text-secondary)">完成 <strong style="color:var(--primary-solid)">40%</strong></span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Quick Add Water -->
+        <section aria-label="快捷加水">
+            <div class="add-water-section">
+                <h3 class="add-water-label"><i class="fas fa-plus-circle" aria-hidden="true"></i> 快捷加水</h3>
+                <div class="add-water-grid">
+                    <button type="button" class="add-water-btn" onclick="addWater(100)" aria-label="增加100毫升">
+                        <div class="icon"><i class="fas fa-droplet" aria-hidden="true"></i></div>
+                        <div class="amount">+100</div>
+                        <div class="unit">ml</div>
+                    </button>
+                    <button type="button" class="add-water-btn" onclick="addWater(200)" aria-label="增加200毫升">
+                        <div class="icon"><i class="fas fa-droplet" aria-hidden="true"></i><i class="fas fa-droplet" style="font-size:14px;margin-left:-6px"></i></div>
+                        <div class="amount">+200</div>
+                        <div class="unit">ml</div>
+                    </button>
+                    <button type="button" class="add-water-btn" onclick="addWater(300)" aria-label="增加300毫升">
+                        <div class="icon"><i class="fas fa-droplet" aria-hidden="true"></i><i class="fas fa-droplet" style="font-size:14px;margin-left:-6px"></i><i class="fas fa-droplet" style="font-size:12px;margin-left:-6px"></i></div>
+                        <div class="amount">+300</div>
+                        <div class="unit">ml</div>
+                    </button>
+                    <button type="button" class="add-water-btn" onclick="addWater(500)" aria-label="增加500毫升">
+                        <div class="icon"><i class="fas fa-glass-water" aria-hidden="true"></i></div>
+                        <div class="amount">+500</div>
+                        <div class="unit">ml</div>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- History -->
+        <section aria-label="今日饮水记录">
+            <div class="history-section">
+                <div class="history-header">
+                    <h3><i class="fas fa-clock-rotate-left" aria-hidden="true"></i> 今日饮水记录</h3>
+                    <button type="button" class="clear-btn" onclick="clearHistory()" aria-label="清空记录">清空</button>
+                </div>
+                <div class="history-list" id="historyList">
+                    <div class="history-item">
+                        <span class="history-time">08:30</span>
+                        <div class="history-dot-wrap"><div class="history-dot"></div></div>
+                        <div class="history-content">
+                            <span class="history-amount">200 <span>ml</span></span>
+                            <span class="history-tag">早餐</span>
+                        </div>
+                    </div>
+                    <div class="history-item">
+                        <span class="history-time">10:15</span>
+                        <div class="history-dot-wrap"><div class="history-dot"></div></div>
+                        <div class="history-content">
+                            <span class="history-amount">300 <span>ml</span></span>
+                            <span class="history-tag">上午</span>
+                        </div>
+                    </div>
+                    <div class="history-item">
+                        <span class="history-time">12:00</span>
+                        <div class="history-dot-wrap"><div class="history-dot"></div></div>
+                        <div class="history-content">
+                            <span class="history-amount">300 <span>ml</span></span>
+                            <span class="history-tag">午餐</span>
+                        </div>
+                    </div>
+                    <div class="history-item" id="noDataItem" style="display:none">
+                        <span style="font-size:var(--text-sm);color:var(--text-light);text-align:center;width:100%;padding:16px 0">暂无记录，开始喝水吧</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+</div>
+
+<!-- Bottom Nav -->
+<nav class="bottom-nav" aria-label="底部导航">
+    <div class="nav-item active" role="button" tabindex="0" aria-label="首页" onclick="navigateTo('home')" onkeydown="handleNavKey(event,this)">
+        <i class="fas fa-house"></i><span>首页</span>
+    </div>
+    <div class="nav-item" role="button" tabindex="0" aria-label="饮食" onclick="navigateTo('diet')" onkeydown="handleNavKey(event,this)">
+        <i class="fas fa-utensils"></i><span>饮食</span>
+    </div>
+    <div class="nav-item" role="button" tabindex="0" aria-label="数据" onclick="navigateTo('data')" onkeydown="handleNavKey(event,this)">
+        <i class="fas fa-chart-simple"></i><span>数据</span>
+    </div>
+    <div class="nav-item" role="button" tabindex="0" aria-label="我的" onclick="navigateTo('profile')" onkeydown="handleNavKey(event,this)">
+        <i class="fas fa-user-circle"></i><span>我的</span>
+    </div>
+</nav>
+
+<script>
+    var currentWater = 800;
+    var totalGoal = 2000;
+    var historyCount = 3;
+
+    function formatTime() {
+        var d = new Date();
+        var h = String(d.getHours()).padStart(2,'0');
+        var m = String(d.getMinutes()).padStart(2,'0');
+        return h + ':' + m;
+    }
+
+    function getTagByHour() {
+        var h = new Date().getHours();
+        if (h < 9) return '早晨';
+        if (h < 11) return '上午';
+        if (h < 14) return '午餐';
+        if (h < 17) return '下午';
+        if (h < 20) return '晚餐';
+        return '晚上';
+    }
+
+    function updateRing(ml) {
+        var pct = Math.min(ml / totalGoal, 1);
+        var circumference = 2 * Math.PI * 72;
+        var offset = circumference * (1 - pct);
+        var ring = document.querySelector('.progress-circle');
+        var fill = document.querySelector('.water-progress-bar .fill');
+        ring.style.strokeDashoffset = offset;
+        fill.style.width = (pct * 100) + '%';
+
+        document.querySelector('.water-ring-center .current').textContent = ml;
+        var remaining = totalGoal - ml;
+        if (remaining < 0) remaining = 0;
+        document.querySelector('.water-hero-top + div span:first-child').innerHTML = '剩余 <strong style="color:var(--primary-solid)">' + remaining.toLocaleString() + ' ml</strong>';
+        document.querySelector('.water-hero-top + div span:last-child').innerHTML = '完成 <strong style="color:var(--primary-solid)">' + Math.round(pct * 100) + '%</strong>';
+    }
+
+    function addWater(ml) {
+        currentWater += ml;
+        if (currentWater > 9999) currentWater = 9999;
+        updateRing(currentWater);
+
+        var list = document.getElementById('historyList');
+        var noData = document.getElementById('noDataItem');
+        if (noData.style.display !== 'none') {
+            noData.style.display = 'none';
+        }
+
+        var item = document.createElement('div');
+        item.className = 'history-item';
+        item.style.animation = 'fadeSlideUp 0.3s ease forwards';
+        item.innerHTML =
+            '<span class="history-time">' + formatTime() + '</span>' +
+            '<div class="history-dot-wrap"><div class="history-dot"></div></div>' +
+            '<div class="history-content">' +
+                '<span class="history-amount">' + ml + ' <span>ml</span></span>' +
+                '<span class="history-tag">' + getTagByHour() + '</span>' +
+            '</div>';
+        list.insertBefore(item, list.firstChild);
+        historyCount++;
+
+        // Optional: simple haptic-like feedback
+        if (navigator.vibrate) navigator.vibrate(10);
+    }
+
+    function clearHistory() {
+        var list = document.getElementById('historyList');
+        while (list.children.length > 1) {
+            list.removeChild(list.firstChild);
+        }
+        document.getElementById('noDataItem').style.display = 'block';
+        currentWater = 0;
+        updateRing(0);
+    }
+
+    // goBack()、navigateTo()、handleNavKey() 由 js/navigation.js 统一管理
+
+    document.querySelectorAll('.nav-item').forEach(function(el) {
+        el.addEventListener('keydown', function(e) {
+            if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); el.click(); }
+        });
+    });
+
+    // Init ring animation after page load
+    document.addEventListener('DOMContentLoaded', function() {
+        setTimeout(function() {
+            var ring = document.querySelector('.progress-circle');
+            ring.style.transition = 'stroke-dashoffset 1.2s ease';
+            var bgRing = document.querySelector('.water-ring .bg-circle');
+        }, 100);
+    });
+</script>
+
+</body>
+</html>
