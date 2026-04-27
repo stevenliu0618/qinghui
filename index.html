@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>清晖健康助手</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.bootcdn.net/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script src="js/navigation.js"></script>
+    <style>
+        :root {
+            --primary-grad: linear-gradient(135deg, #667EEA 0%, #764BA2 100%);
+            --primary-solid: #6B5CE7;
+            --primary-start: #667EEA;
+            --primary-end: #764BA2;
+            --cyan: #00D9FF;
+            --purple: #A855F7;
+            --pink: #EC4899;
+            --bg-main: #F5F7FA;
+            --bg-card: #FFFFFF;
+            --glass-bg: rgba(255,255,255,0.65);
+            --text-primary: #1A1A2E;
+            --text-secondary: #6B7280;
+            --text-light: #6E7388;
+            --text-white: #FFFFFF;
+            --shadow-purple: rgba(147,112,219,0.3);
+            --shadow-blue: rgba(102,126,234,0.25);
+            --glass-blur: 20px;
+            --glass-border: 1px solid rgba(255,255,255,0.5);
+            --radius-sm: 8px;
+            --radius-md: 16px;
+            --radius-lg: 20px;
+            --radius-xl: 24px;
+            --radius-full: 9999px;
+            --space-xs: 4px;
+            --space-sm: 8px;
+            --space-md: 16px;
+            --space-lg: 24px;
+            --space-xl: 32px;
+            --space-2xl: 48px;
+            --font-display: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'PingFang SC', 'Noto Sans SC', sans-serif;
+            --font-body: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'PingFang SC', 'Noto Sans SC', 'Helvetica Neue', sans-serif;
+            --text-xs: 12px;
+            --text-sm: 13px;
+            --text-base: 14px;
+            --text-subhead: 16px;
+            --text-heading: 18px;
+            --text-title: 24px;
+            --text-hero: 32px;
+            --weight-regular: 400;
+            --weight-medium: 500;
+            --weight-bold: 600;
+            --safe-bottom: env(safe-area-inset-bottom, 0px);
+        }
+        *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+        body{font-family:var(--font-body);background:var(--bg-main);color:var(--text-primary);line-height:1.6;min-height:100vh;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;display:flex;flex-direction:column;align-items:center;overflow-x:hidden}
+
+        .bg-orb{position:fixed;top:0;left:0;right:0;bottom:0;z-index:-1;overflow:hidden;background:var(--bg-main)}
+        .bg-orb::before{content:'';position:absolute;top:-160px;left:-100px;width:400px;height:400px;background:radial-gradient(circle,rgba(102,126,234,0.20) 0%,transparent 70%);border-radius:50%}
+        .bg-orb::after{content:'';position:absolute;bottom:-120px;right:-80px;width:350px;height:350px;background:radial-gradient(circle,rgba(168,85,247,0.15) 0%,transparent 70%);border-radius:50%}
+        .bg-orb-2{position:absolute;top:30%;left:50%;width:280px;height:280px;background:radial-gradient(ellipse at center,rgba(0,217,255,0.08) 0%,transparent 50%);border-radius:50%}
+
+        .welcome-wrap{width:100%;max-width:420px;min-height:100vh;display:flex;flex-direction:column;padding:0 var(--space-md);position:relative}
+
+        /* Logo / Brand area */
+        .brand-area{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding-top:var(--space-2xl)}
+        .app-icon{width:80px;height:80px;border-radius:var(--radius-xl);background:var(--primary-grad);display:flex;align-items:center;justify-content:center;font-size:40px;color:var(--text-white);box-shadow:0 12px 40px var(--shadow-purple);margin-bottom:var(--space-lg)}
+        .app-name{font-family:var(--font-display);font-size:var(--text-hero);font-weight:var(--weight-bold);color:var(--text-primary);letter-spacing:-0.03em;margin-bottom:var(--space-sm)}
+        .app-tagline{font-size:var(--text-base);color:var(--text-secondary);text-align:center;margin-bottom:var(--space-2xl);line-height:1.7;padding:0 var(--space-md)}
+
+        /* Feature highlights */
+        .features-area{display:flex;flex-direction:column;gap:var(--space-md);margin-bottom:var(--space-xl)}
+        .feature-row{display:flex;align-items:center;gap:var(--space-md);background:var(--glass-bg);backdrop-filter:blur(var(--glass-blur));-webkit-backdrop-filter:blur(var(--glass-blur));border:var(--glass-border);border-radius:var(--radius-lg);padding:var(--space-md);box-shadow:0 4px 20px rgba(102,126,234,0.06)}
+        .feature-icon{width:48px;height:48px;border-radius:var(--radius-md);display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0}
+        .feature-icon.purple{background:linear-gradient(135deg,rgba(102,126,234,0.12) 0%,rgba(168,85,247,0.08) 100%);color:var(--primary-solid)}
+        .feature-icon.green{background:linear-gradient(135deg,rgba(0,217,255,0.10) 0%,rgba(168,85,247,0.06) 100%);color:#5B8DEF}
+        .feature-icon.pink{background:linear-gradient(135deg,rgba(236,72,153,0.10) 0%,rgba(168,85,247,0.06) 100%);color:var(--pink)}
+        .feature-text{flex:1}
+        .feature-text .title{font-size:var(--text-subhead);font-weight:var(--weight-bold);color:var(--text-primary);margin-bottom:2px}
+        .feature-text .desc{font-size:var(--text-sm);color:var(--text-light)}
+
+        /* CTA area */
+        .cta-area{padding-bottom:calc(var(--space-xl) + var(--safe-bottom));display:flex;flex-direction:column;gap:var(--space-md)}
+        .btn-primary{width:100%;padding:16px;border-radius:var(--radius-md);font-size:var(--text-subhead);font-weight:var(--weight-bold);color:var(--text-white);background:var(--primary-grad);border:none;cursor:pointer;transition:all 0.25s ease;font-family:var(--font-body);box-shadow:0 6px 24px var(--shadow-blue);display:flex;align-items:center;justify-content:center;gap:8px}
+        .btn-primary:hover{transform:translateY(-2px);box-shadow:0 10px 32px var(--shadow-purple)}
+        .btn-primary:active{transform:scale(0.97)}
+        .btn-primary:focus-visible{outline:2px solid var(--primary-solid);outline-offset:2px}
+        .btn-text-link{background:none;border:none;padding:8px;font-size:var(--text-base);color:var(--text-secondary);cursor:pointer;transition:all 0.2s ease;font-family:var(--font-body);display:flex;align-items:center;justify-content:center;gap:4px}
+        .btn-text-link:hover{color:var(--primary-solid)}
+        .btn-text-link:focus-visible{outline:2px solid var(--primary-solid);outline-offset:2px;border-radius:var(--radius-sm)}
+        .btn-text-link strong{color:var(--primary-solid);font-weight:var(--weight-bold)}
+
+        /* Dot indicators */
+        .dots-row{display:flex;justify-content:center;gap:6px;margin-bottom:var(--space-lg)}
+        .dot{width:6px;height:6px;border-radius:50%;background:rgba(107,114,128,0.2);transition:all 0.3s ease}
+        .dot.active{width:20px;border-radius:3px;background:var(--primary-grad)}
+
+        @keyframes fadeSlideUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+        .app-icon{animation:fadeSlideUp 0.5s ease forwards}
+        .app-name{animation:fadeSlideUp 0.5s ease 0.08s forwards;opacity:0}
+        .app-tagline{animation:fadeSlideUp 0.5s ease 0.12s forwards;opacity:0}
+        .features-area .feature-row:nth-child(1){animation:fadeSlideUp 0.5s ease 0.18s forwards;opacity:0}
+        .features-area .feature-row:nth-child(2){animation:fadeSlideUp 0.5s ease 0.24s forwards;opacity:0}
+        .features-area .feature-row:nth-child(3){animation:fadeSlideUp 0.5s ease 0.30s forwards;opacity:0}
+        .cta-area{animation:fadeSlideUp 0.5s ease 0.36s forwards;opacity:0}
+        .dots-row{animation:fadeSlideUp 0.5s ease 0.36s forwards;opacity:0}
+
+        @media (prefers-reduced-motion:reduce){
+            .brand-area>*,.features-area .feature-row,.cta-area{animation:none;opacity:1!important}
+        }
+    </style>
+</head>
+<body>
+
+<div class="bg-orb" aria-hidden="true"><div class="bg-orb-2"></div></div>
+
+<div class="welcome-wrap">
+    <div class="brand-area">
+        <div class="app-icon" aria-hidden="true"><i class="fas fa-leaf"></i></div>
+        <h1 class="app-name">清晖健康助手</h1>
+        <p class="app-tagline">用科学的方式管理健康<br>让每一天都充满活力</p>
+
+        <div class="features-area" role="list">
+            <div class="feature-row" role="listitem">
+                <div class="feature-icon purple"><i class="fas fa-utensils" aria-hidden="true"></i></div>
+                <div class="feature-text">
+                    <div class="title">智能饮食管理</div>
+                    <div class="desc">记录每餐营养，AI 推荐均衡食谱</div>
+                </div>
+            </div>
+            <div class="feature-row" role="listitem">
+                <div class="feature-icon green"><i class="fas fa-person-running" aria-hidden="true"></i></div>
+                <div class="feature-text">
+                    <div class="title">科学运动跟踪</div>
+                    <div class="desc">个性化运动计划，陪伴式训练指导</div>
+                </div>
+            </div>
+            <div class="feature-row" role="listitem">
+                <div class="feature-icon pink"><i class="fas fa-chart-simple" aria-hidden="true"></i></div>
+                <div class="feature-text">
+                    <div class="title">全方位健康数据</div>
+                    <div class="desc">体重、运动、睡眠数据可视化分析</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="dots-row" aria-hidden="true">
+        <span class="dot active"></span>
+        <span class="dot"></span>
+        <span class="dot"></span>
+    </div>
+
+    <div class="cta-area">
+        <button type="button" class="btn-primary" onclick="navigateTo('register')">
+            创建新账号 <i class="fas fa-arrow-right" aria-hidden="true" style="font-size:14px"></i>
+        </button>
+        <button type="button" class="btn-text-link" onclick="navigateTo('login')">
+            已有账号？<strong>立即登录</strong>
+        </button>
+    </div>
+</div>
+
+</body>
+</html>

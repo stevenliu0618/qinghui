@@ -59,10 +59,10 @@
         .bg-orb::after{content:'';position:absolute;bottom:-60px;right:-40px;width:260px;height:260px;background:radial-gradient(circle,rgba(168,85,247,0.2) 0%,transparent 70%);border-radius:50%}
         .bg-orb-2{position:absolute;top:40%;left:60%;width:200px;height:200px;background:radial-gradient(ellipse at center,rgba(0,217,255,0.12) 0%,transparent 50%);border-radius:50%}
 
-        .container{max-width:420px;margin:0 auto;padding:0 var(--space-md);padding-bottom:100px;min-height:100vh;position:relative}
+        .container{max-width:420px;margin:0 auto;padding:0 var(--space-md);padding-bottom:100px;min-height:100vh;position:relative;transform:scale(0.95);transform-origin:top center}
 
-        .header{padding:var(--space-lg) 0 var(--space-md);position:sticky;top:0;background:rgba(245,247,250,0.85);backdrop-filter:blur(var(--glass-blur));-webkit-backdrop-filter:blur(var(--glass-blur));z-index:100}
-        .header-inner{display:flex;align-items:center;justify-content:space-between}
+        .header{width:100%;position:sticky;top:0;background:rgba(245,247,250,0.85);backdrop-filter:blur(var(--glass-blur));-webkit-backdrop-filter:blur(var(--glass-blur));z-index:100}
+        .header-inner{max-width:420px;margin:0 auto;padding:var(--space-lg) var(--space-md) var(--space-md);display:flex;align-items:center;justify-content:space-between}
         .header-title{font-family:var(--font-display);font-size:var(--text-heading);font-weight:var(--weight-bold);color:var(--text-primary);letter-spacing:-0.02em;display:flex;align-items:center;gap:10px}
         .header-title i{font-size:20px;color:var(--primary-solid)}
         .header-actions{display:flex;gap:10px}
@@ -79,22 +79,26 @@
         .profile-hero{background:var(--primary-grad);border-radius:var(--radius-xl);padding:var(--space-lg);margin-bottom:var(--space-lg);position:relative;overflow:hidden;box-shadow:0 12px 40px var(--shadow-purple)}
         .profile-hero::before{content:'';position:absolute;top:-60%;right:-20%;width:220px;height:220px;background:radial-gradient(circle,rgba(255,255,255,0.12) 0%,transparent 70%);border-radius:50%}
         .profile-hero::after{content:'';position:absolute;bottom:-40%;left:-10%;width:180px;height:180px;background:radial-gradient(circle,rgba(0,217,255,0.15) 0%,transparent 70%);border-radius:50%}
-        .profile-hero-content{position:relative;z-index:1;display:flex;align-items:center;gap:var(--space-md)}
-        .profile-avatar{width:72px;height:72px;border-radius:var(--radius-lg);background:rgba(255,255,255,0.18);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);display:flex;align-items:center;justify-content:center;font-size:34px;color:var(--text-white);box-shadow:0 4px 16px rgba(0,0,0,0.08);flex-shrink:0;border:2px solid rgba(255,255,255,0.3)}
-        .profile-info{flex:1}
-        .profile-info .name{font-family:var(--font-display);font-size:22px;font-weight:var(--weight-bold);color:var(--text-white);letter-spacing:-0.02em;margin-bottom:4px}
-        .profile-info .level-info{display:flex;align-items:center;gap:8px}
-        .profile-badge{display:inline-flex;align-items:center;gap:5px;background:rgba(255,255,255,0.18);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-radius:var(--radius-full);padding:4px 12px;font-size:var(--text-xs);color:rgba(255,255,255,0.9);border:1px solid rgba(255,255,255,0.15)}
-        .profile-edit-btn{width:36px;height:36px;border-radius:var(--radius-sm);background:rgba(255,255,255,0.18);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,0.2);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all 0.25s ease;color:var(--text-white);font-size:16px;flex-shrink:0}
+        /* Profile Hero - Main Row */
+        .profile-hero-content{position:relative;z-index:1}
+        .profile-hero-main{display:flex;align-items:flex-start;gap:var(--space-md)}
+        .profile-avatar{width:72px;height:72px;border-radius:var(--radius-lg);background:rgba(255,255,255,0.18);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);display:flex;align-items:center;justify-content:center;box-shadow:0 4px 16px rgba(0,0,0,0.08);flex-shrink:0;border:2px solid rgba(255,255,255,0.3);overflow:hidden}
+        .avatar-img{width:100%;height:100%;object-fit:cover;display:block}
+        .profile-info-area{flex:1;padding-top:4px}
+        .profile-info-area .name{font-family:var(--font-display);font-size:22px;font-weight:var(--weight-bold);color:var(--text-white);letter-spacing:-0.02em;margin-bottom:8px}
+        .profile-tags{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+        .profile-tag{display:inline-flex;align-items:center;gap:5px;background:rgba(255,255,255,0.15);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-radius:var(--radius-full);padding:4px 12px;font-size:var(--text-xs);color:rgba(255,255,255,0.9);border:1px solid rgba(255,255,255,0.12)}
+        .profile-edit-btn{width:36px;height:36px;border-radius:var(--radius-sm);background:rgba(255,255,255,0.18);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,0.2);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all 0.25s ease;color:var(--text-white);font-size:16px;flex-shrink:0;margin-top:2px}
         .profile-edit-btn:hover{transform:translateY(-2px);background:rgba(255,255,255,0.28)}
         .profile-edit-btn:active{transform:scale(0.92)}
         .profile-edit-btn:focus-visible{outline:2px solid #fff;outline-offset:2px}
 
         /* Profile Stats Row */
-        .profile-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:var(--space-md);position:relative;z-index:1}
-        .profile-stat{text-align:center;background:rgba(255,255,255,0.18);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-radius:var(--radius-md);padding:12px 8px;border:1px solid rgba(255,255,255,0.2)}
+        .profile-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;margin-top:var(--space-lg);position:relative;z-index:1;background:rgba(255,255,255,0.10);border-radius:var(--radius-md);overflow:hidden}
+        .profile-stat{text-align:center;padding:14px 8px;background:rgba(255,255,255,0.12)}
+        .profile-stat+.profile-stat{border-left:1px solid rgba(255,255,255,0.08)}
         .profile-stat .stat-value{font-family:var(--font-display);font-size:22px;font-weight:var(--weight-bold);color:var(--text-white);line-height:1;display:block}
-        .profile-stat .stat-label{font-size:10px;color:rgba(255,255,255,0.8);margin-top:6px;display:block}
+        .profile-stat .stat-label{font-size:11px;color:rgba(255,255,255,0.75);margin-top:4px;display:block}
 
         /* Profile Info Card */
         .info-card{background:var(--bg-card);border-radius:var(--radius-lg);padding:var(--space-md);margin-bottom:var(--space-lg);border:1px solid rgba(255,255,255,0.8);box-shadow:0 4px 20px rgba(102,126,234,0.10),0 2px 8px rgba(0,0,0,0.03)}
@@ -178,52 +182,53 @@
 
 <div class="bg-orb" aria-hidden="true"><div class="bg-orb-2"></div></div>
 
-<div class="container">
-    <!-- Header -->
-    <header class="header" role="banner">
-        <div class="header-inner">
-            <div style="display:flex;align-items:center;gap:10px">
-                <button type="button" class="back-btn" aria-label="返回首页" onclick="goBack()"><i class="fas fa-chevron-left"></i></button>
-                <span class="page-title">个人中心</span>
-            </div>
-            <div class="header-actions">
-                <button type="button" class="icon-btn" aria-label="消息" onclick="navigateTo('notifications')"><i class="fas fa-bell"></i></button>
-                <button type="button" class="icon-btn" aria-label="设置" onclick="navigateTo('settings')"><i class="fas fa-gear"></i></button>
-            </div>
+<header class="header" role="banner">
+    <div class="header-inner">
+        <div style="display:flex;align-items:center;gap:10px">
+            <button type="button" class="back-btn" aria-label="返回首页" onclick="goBack()"><i class="fas fa-chevron-left"></i></button>
+            <span class="page-title">个人中心</span>
         </div>
-    </header>
+        <div class="header-actions">
+            <button type="button" class="icon-btn" aria-label="消息" onclick="navigateTo('notifications')"><i class="fas fa-bell"></i></button>
+            <button type="button" class="icon-btn" aria-label="设置" onclick="navigateTo('settings')"><i class="fas fa-gear"></i></button>
+        </div>
+    </div>
+</header>
 
+<div class="container">
     <main>
         <!-- Profile Hero -->
         <section aria-label="用户信息">
             <div class="profile-hero">
                 <div class="profile-hero-content">
-                    <div class="profile-avatar" aria-hidden="true">
-                        <i class="fas fa-user"></i>
-                    </div>
-                    <div class="profile-info">
-                        <div class="name">张先生</div>
-                        <div class="level-info">
-                            <span class="profile-badge"><i class="fas fa-medal" style="font-size:12px"></i> Lv.5 自律达人</span>
-                            <span class="profile-badge"><i class="fas fa-calendar-check" style="font-size:12px"></i> 连续 28 天</span>
+                    <div class="profile-hero-main">
+                        <div class="profile-avatar" aria-hidden="true">
+                            <img src="images/avatar.png" alt="用户头像" class="avatar-img">
                         </div>
+                        <div class="profile-info-area">
+                            <div class="name">张先生</div>
+                            <div class="profile-tags">
+                                <span class="profile-tag"><i class="fas fa-medal"></i> Lv.5 自律达人</span>
+                                <span class="profile-tag"><i class="fas fa-calendar-check"></i> 连续 28 天</span>
+                            </div>
+                        </div>
+                        <button type="button" class="profile-edit-btn" aria-label="编辑个人资料">
+                            <i class="fas fa-pen"></i>
+                        </button>
                     </div>
-                    <button type="button" class="profile-edit-btn" aria-label="编辑个人资料">
-                        <i class="fas fa-pen"></i>
-                    </button>
-                </div>
-                <div class="profile-stats">
-                    <div class="profile-stat">
-                        <span class="stat-value" aria-label="68天">68</span>
-                        <span class="stat-label">打卡天数</span>
-                    </div>
-                    <div class="profile-stat">
-                        <span class="stat-value" aria-label="12个">12</span>
-                        <span class="stat-label">获得勋章</span>
-                    </div>
-                    <div class="profile-stat">
-                        <span class="stat-value" aria-label="3.5公斤">3.5</span>
-                        <span class="stat-label">累计减重(kg)</span>
+                    <div class="profile-stats">
+                        <div class="profile-stat">
+                            <span class="stat-value" aria-label="68天">68</span>
+                            <span class="stat-label">打卡天数</span>
+                        </div>
+                        <div class="profile-stat">
+                            <span class="stat-value" aria-label="12个">12</span>
+                            <span class="stat-label">获得勋章</span>
+                        </div>
+                        <div class="profile-stat">
+                            <span class="stat-value" aria-label="3.5公斤">3.5</span>
+                            <span class="stat-label">累计减重(kg)</span>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -342,8 +347,12 @@
             </div>
         </section>
 
-        <!-- Logout -->
+        <!-- Switch Account & Logout -->
         <div class="logout-area">
+            <button type="button" class="logout-btn" onclick="navigateTo('welcome')" aria-label="切换账号" style="margin-bottom:10px;background:linear-gradient(135deg,rgba(102,126,234,0.06) 0%,rgba(168,85,247,0.04) 100%);color:var(--primary-solid);border-color:rgba(102,126,234,0.15)">
+                <i class="fas fa-arrows-rotate" aria-hidden="true" style="margin-right:6px"></i>
+                切换账号
+            </button>
             <button type="button" class="logout-btn" onclick="showLogoutModal()" aria-label="退出登录">
                 <i class="fas fa-right-from-bracket" aria-hidden="true"></i>
                 退出登录
@@ -386,8 +395,8 @@
         document.getElementById('logoutModal').classList.remove('show');
     }
     function confirmLogout() {
-        alert('已退出登录');
         hideLogoutModal();
+        navigateTo('welcome');
     }
     document.getElementById('logoutModal').addEventListener('click', function(e) {
         if (e.target === this) hideLogoutModal();

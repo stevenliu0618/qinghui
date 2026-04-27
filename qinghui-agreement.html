@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>用户协议 - 清晖健康助手</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.bootcdn.net/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script src="js/navigation.js"></script>
+    <style>
+        :root {
+            --primary-grad: linear-gradient(135deg, #667EEA 0%, #764BA2 100%);
+            --primary-solid: #6B5CE7;
+            --bg-main: #F5F7FA;
+            --bg-card: #FFFFFF;
+            --text-primary: #1A1A2E;
+            --text-secondary: #6B7280;
+            --text-light: #6E7388;
+            --shadow-blue: rgba(102,126,234,0.25);
+            --glass-blur: 20px;
+            --radius-sm: 8px;
+            --radius-md: 16px;
+            --radius-lg: 20px;
+            --radius-xl: 24px;
+            --radius-full: 9999px;
+            --space-xs: 4px;
+            --space-sm: 8px;
+            --space-md: 16px;
+            --space-lg: 24px;
+            --font-display: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'PingFang SC', 'Noto Sans SC', sans-serif;
+            --font-body: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'PingFang SC', 'Noto Sans SC', 'Helvetica Neue', sans-serif;
+            --text-xs: 12px;
+            --text-sm: 13px;
+            --text-base: 14px;
+            --text-subhead: 16px;
+            --text-heading: 18px;
+            --weight-regular: 400;
+            --weight-medium: 500;
+            --weight-bold: 600;
+            --safe-bottom: env(safe-area-inset-bottom, 0px);
+        }
+        *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+        body{font-family:var(--font-body);background:var(--bg-main);color:var(--text-primary);line-height:1.8;min-height:100vh;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+
+        .bg-orb{position:fixed;top:0;left:0;right:0;bottom:0;z-index:-1;overflow:hidden;background:var(--bg-main)}
+        .bg-orb::before{content:'';position:absolute;top:-160px;left:-100px;width:400px;height:400px;background:radial-gradient(circle,rgba(102,126,234,0.12) 0%,transparent 70%);border-radius:50%}
+        .bg-orb::after{content:'';position:absolute;bottom:-120px;right:-80px;width:350px;height:350px;background:radial-gradient(circle,rgba(168,85,247,0.10) 0%,transparent 70%);border-radius:50%}
+
+        .header{width:100%;position:sticky;top:0;background:rgba(245,247,250,0.85);backdrop-filter:blur(var(--glass-blur));-webkit-backdrop-filter:blur(var(--glass-blur));z-index:100}
+        .header-inner{max-width:420px;margin:0 auto;padding:var(--space-md) var(--space-md) var(--space-md);display:flex;align-items:center;gap:14px}
+        .back-btn{width:40px;height:40px;border-radius:var(--radius-sm);background:var(--bg-card);border:none;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all 0.25s ease;color:var(--text-secondary);font-size:20px;box-shadow:0 2px 10px rgba(102,126,234,0.08)}
+        .back-btn:hover{transform:translateY(-2px);box-shadow:0 6px 20px var(--shadow-blue)}
+        .back-btn:active{transform:scale(0.92)}
+        .back-btn:focus-visible{outline:2px solid var(--primary-solid);outline-offset:2px}
+        .page-title{font-family:var(--font-display);font-size:var(--text-heading);font-weight:var(--weight-bold);color:var(--text-primary);letter-spacing:-0.02em}
+
+        .container{max-width:420px;margin:0 auto;padding:0 var(--space-md);padding-bottom:calc(40px + var(--safe-bottom));min-height:100vh;position:relative}
+
+        .agreement-card{background:var(--bg-card);border-radius:var(--radius-xl);padding:var(--space-lg);border:1px solid rgba(255,255,255,0.8);box-shadow:0 4px 20px rgba(102,126,234,0.08),0 2px 8px rgba(0,0,0,0.03);margin-top:var(--space-md)}
+
+        .doc-title{font-family:var(--font-display);font-size:var(--text-heading);font-weight:var(--weight-bold);color:var(--text-primary);text-align:center;margin-bottom:var(--space-lg);letter-spacing:-0.01em}
+
+        .doc-section{margin-bottom:var(--space-lg)}
+        .doc-section:last-child{margin-bottom:0}
+        .doc-section h3{font-family:var(--font-display);font-size:var(--text-subhead);font-weight:var(--weight-bold);color:var(--text-primary);margin-bottom:var(--space-sm);letter-spacing:-0.01em}
+        .doc-section p{font-size:var(--text-sm);color:var(--text-secondary);margin-bottom:var(--space-sm);line-height:1.8;text-align:justify}
+        .doc-section p:last-child{margin-bottom:0}
+        .doc-section ul{padding-left:var(--space-lg);margin-bottom:var(--space-sm)}
+        .doc-section ul li{font-size:var(--text-sm);color:var(--text-secondary);margin-bottom:4px;line-height:1.7}
+        .doc-section ul li:last-child{margin-bottom:0}
+
+        .doc-update{font-size:var(--text-xs);color:var(--text-light);text-align:center;margin-top:var(--space-lg);padding-top:var(--space-md);border-top:1px solid rgba(107,114,128,0.08)}
+
+        @keyframes fadeSlideUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+        .agreement-card{animation:fadeSlideUp 0.4s ease forwards}
+
+        @media (prefers-reduced-motion:reduce){
+            .agreement-card{animation:none;opacity:1}
+        }
+    </style>
+</head>
+<body>
+
+<div class="bg-orb" aria-hidden="true"></div>
+
+<header class="header" role="banner">
+    <div class="header-inner">
+        <button type="button" class="back-btn" aria-label="返回" onclick="goBack()"><i class="fas fa-chevron-left"></i></button>
+        <span class="page-title">用户协议</span>
+    </div>
+</header>
+
+<div class="container">
+    <main>
+        <div class="agreement-card">
+            <h1 class="doc-title">清晖健康助手用户协议</h1>
+
+            <div class="doc-section">
+                <h3>一、总则</h3>
+                <p>欢迎使用清晖健康助手（以下简称"本应用"）。本应用由清晖科技（以下简称"我们"）提供。请您仔细阅读本协议的全部内容，特别是加粗或带有下划线的条款。您注册、登录、使用本应用的行为，即表示您充分理解并同意本协议的全部内容。</p>
+                <p>如果您未满 18 周岁，请在法定监护人的陪同下阅读本协议，并取得监护人的同意。</p>
+            </div>
+
+            <div class="doc-section">
+                <h3>二、账号注册与使用</h3>
+                <p>2.1 您可以通过手机号码、电子邮箱或微信账号注册本应用。注册时您需要提供真实、准确的个人信息，并在信息变更时及时更新。</p>
+                <p>2.2 您注册的账号仅限您本人使用，不得出借、转让或赠与他人。因账号出借导致的损失由您自行承担。</p>
+                <p>2.3 您应妥善保管账号和密码。如发现账号被盗用或存在安全漏洞，请立即通知我们。</p>
+                <p>2.4 您理解并同意，我们有权根据法律法规或业务需要，对账号注册方式、条件进行调整。</p>
+            </div>
+
+            <div class="doc-section">
+                <h3>三、服务内容</h3>
+                <p>3.1 本应用提供的服务包括但不限于：饮食记录与管理、运动跟踪与计划、健康数据监测与分析、AI 智能健康建议、个性化健康报告等。</p>
+                <p>3.2 本应用提供的健康建议仅供参考，不构成医疗诊断或治疗方案。如有身体不适或健康问题，请及时就医。</p>
+                <p>3.3 我们保留根据实际情况调整、暂停或终止部分或全部服务的权利，但会提前通过适当方式通知。</p>
+            </div>
+
+            <div class="doc-section">
+                <h3>四、用户行为规范</h3>
+                <p>4.1 您在使用本应用时应遵守国家法律法规，不得利用本应用从事任何违法违规活动。</p>
+                <p>4.2 您不得利用本应用传播违法、色情、暴力、赌博等不良信息。</p>
+                <p>4.3 您不得通过任何手段恶意注册账号、发送垃圾信息、干扰系统正常运行。</p>
+                <p>4.4 如发现您违反上述规定，我们有权暂停或终止您的账号使用，并保留追究法律责任的权利。</p>
+            </div>
+
+            <div class="doc-section">
+                <h3>五、隐私保护</h3>
+                <p>5.1 我们重视您的隐私保护。我们收集、使用、存储和共享您的个人信息，将严格遵守相关法律法规及《隐私政策》的规定。</p>
+                <p>5.2 您同意我们根据服务需要，收集和使用您的健康数据（包括但不限于体重、运动数据、饮食记录等），用于提供个性化健康分析和建议。</p>
+                <p>5.3 未经您的明确同意，我们不会将您的个人健康数据提供给第三方，以下情况除外：法律法规要求、维护公共安全、保护我们的合法权益。</p>
+                <p>5.4 我们会采取符合行业标准的安全措施保护您的数据安全，但因技术限制和不可抗力导致的损失，我们不承担法律责任。</p>
+            </div>
+
+            <div class="doc-section">
+                <h3>六、知识产权</h3>
+                <p>6.1 本应用的所有内容，包括但不限于文字、图片、图标、界面设计、商标、软件代码等，均受知识产权法保护。</p>
+                <p>6.2 未经我们书面许可，您不得以任何方式复制、传播、修改、反编译本应用的任何部分。</p>
+                <p>6.3 您在使用本应用过程中产生的数据，其所有权归您所有。您授予我们全球范围内的、免费的、非独占的使用许可，用于为您提供服务及优化产品。</p>
+            </div>
+
+            <div class="doc-section">
+                <h3>七、免责声明</h3>
+                <p>7.1 本应用提供的健康数据和 AI 建议仅供参考，不替代专业医疗意见。因依赖本应用信息导致的任何损失，我们不承担责任。</p>
+                <p>7.2 对于因不可抗力、系统维护、网络故障等原因导致的服务中断，我们不承担责任。</p>
+                <p>7.3 本应用可能包含第三方链接或服务，我们对第三方服务的内容和安全性不承担责任。</p>
+            </div>
+
+            <div class="doc-section">
+                <h3>八、协议变更</h3>
+                <p>8.1 我们有权根据需要修改本协议。修改后的协议将在应用内公布，公布后即生效。</p>
+                <p>8.2 如您不同意修改后的协议，应停止使用本应用。继续使用视为接受修改后的协议。</p>
+            </div>
+
+            <div class="doc-section">
+                <h3>九、法律适用与争议解决</h3>
+                <p>9.1 本协议的订立、执行和解释适用中华人民共和国法律。</p>
+                <p>9.2 因本协议引起的或与本协议相关的争议，双方应友好协商解决；协商不成的，提交有管辖权的人民法院诉讼解决。</p>
+            </div>
+
+            <div class="doc-section">
+                <h3>十、联系方式</h3>
+                <p>如您对本协议有任何疑问或建议，请通过以下方式联系我们：</p>
+                <ul>
+                    <li>客服邮箱：support@qinghui-health.com</li>
+                    <li>微信公众号：清晖健康助手</li>
+                    <li>工作时间：周一至周五 9:00-18:00</li>
+                </ul>
+            </div>
+
+            <div class="doc-update">最后更新日期：2026 年 4 月</div>
+        </div>
+    </main>
+</div>
+
+</body>
+</html>

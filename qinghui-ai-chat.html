@@ -105,9 +105,11 @@ body {
     padding-bottom: calc(68px + var(--safe-bottom) + var(--input-height) + 24px);
     min-height: 100vh;
     position: relative;
+    transform: scale(0.95);
+    transform-origin: top center;
 }
 .header {
-    padding: var(--space-md) 0 var(--space-sm);
+    width: 100%;
     position: sticky;
     top: 0;
     background: rgba(245,247,250,0.85);
@@ -115,7 +117,7 @@ body {
     -webkit-backdrop-filter: blur(var(--glass-blur));
     z-index: 100;
 }
-.header-inner { display: flex; align-items: center; justify-content: space-between }
+.header-inner { max-width: 420px; margin: 0 auto; padding: var(--space-md) var(--space-md) var(--space-sm); display: flex; align-items: center; justify-content: space-between }
 .header-left { display: flex; align-items: center; gap: 12px }
 .back-btn, .icon-btn {
     width: 40px;
@@ -446,32 +448,32 @@ body {
 
 <div class="bg-orb" aria-hidden="true"><div class="bg-orb-2"></div></div>
 
-<div class="container">
-    <header class="header" role="banner">
-        <div class="header-inner">
-            <div class="header-left">
-                <button type="button" class="back-btn" onclick="goBack()" aria-label="返回首页"><i class="fas fa-chevron-left"></i></button>
-                <div class="chat-header-info">
-                    <div class="chat-header-avatar"><i class="fas fa-robot" aria-hidden="true"></i></div>
-                    <div class="chat-header-text">
-                        <div class="name">健康小福</div>
-                        <div class="status"><span class="dot"></span> 在线</div>
-                    </div>
+<header class="header" role="banner">
+    <div class="header-inner">
+        <div class="header-left">
+            <button type="button" class="back-btn" onclick="goBack()" aria-label="返回首页"><i class="fas fa-chevron-left"></i></button>
+            <div class="chat-header-info">
+                <div class="chat-header-avatar"><i class="fas fa-robot" aria-hidden="true"></i></div>
+                <div class="chat-header-text">
+                    <div class="name">小晖</div>
+                    <div class="status"><span class="dot"></span> 在线</div>
                 </div>
             </div>
-            <div class="header-right">
-                <button type="button" class="icon-btn" aria-label="清空对话" onclick="clearChat()"><i class="fas fa-trash-can"></i></button>
-            </div>
         </div>
-    </header>
+        <div class="header-right">
+            <button type="button" class="icon-btn" aria-label="清空对话" onclick="clearChat()"><i class="fas fa-trash-can"></i></button>
+        </div>
+    </div>
+</header>
 
+<div class="container">
     <main class="chat-messages" id="chatMessages">
         <div class="msg-date-label">4月25日 周六</div>
 
         <div class="msg-row assistant" id="welcomeMsg">
             <div class="msg-avatar" aria-hidden="true"><i class="fas fa-robot" style="font-size:18px"></i></div>
             <div class="msg-bubble"><div class="text">
-                <p>你好！我是健康小福，你的专属 AI 健康顾问～</p>
+                <p>你好！我是小晖，你的专属 AI 健康顾问～</p>
                 <p>我已了解你的健康数据和今日记录，<span class="highlight">随时为你解答</span>饮食、运动、作息等方面的问题。</p>
                 <p>试试下面的快捷问题，或者直接问我任何健康相关的问题吧！</p>
             </div></div>

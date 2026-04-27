@@ -1,11 +1,11 @@
 /**
  * 清晖健康助手 - 统一导航系统
- * Centralized routing & navigation for all 9 pages
+ * Centralized routing & navigation
  */
 
 // ==================== 页面路由映射 ====================
 var PAGE_ROUTES = {
-    home: 'qinghui-health-home.html',
+    home: 'qinghui-home.html',
     diet: 'qinghui-diet.html',
     exercise: 'qinghui-exercise.html',
     water: 'qinghui-water.html',
@@ -13,7 +13,11 @@ var PAGE_ROUTES = {
     profile: 'qinghui-profile.html',
     notifications: 'qinghui-notifications.html',
     settings: 'qinghui-settings.html',
-    aiChat: 'qinghui-ai-chat.html'
+    aiChat: 'qinghui-ai-chat.html',
+    welcome: 'index.html',
+    login: 'qinghui-auth.html?mode=login',
+    register: 'qinghui-auth.html?mode=register',
+    agreement: 'qinghui-agreement.html'
 };
 
 // ==================== 统一导航 ====================
